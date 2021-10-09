@@ -166,7 +166,11 @@ pipe(
 
 <div align="center">
 
+---
+
 [📖 READ NEXT: Flow Control](https://github.com/loreanvictor/streamlet/wiki/flow-control)
+
+---
 
 </div>
 
