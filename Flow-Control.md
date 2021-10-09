@@ -4,7 +4,7 @@ You can control the flow from either side: you can for example control the rate 
 
 <br>
 
-## Upstream Control
+## Pull Rate & Connect Rate
 
 The `pullrate()` transform controls the rate at which the source can be pulled:
 
@@ -57,7 +57,10 @@ pipe(
   pullrate(5000),
   tap(() => console.log('XKCD is online!')),
   finalize(() => console.log('XKCD is offline!')),
-  retry,   // --> when there is an error, retry instead of giving up!
+
+  // when there is an error, retry instead of giving up!
+  retry,
+
   iterate
 )
 ```
@@ -67,6 +70,29 @@ pipe(
 `retry()` operator will reconnect the sink to the source whenever the source ends the stream due to an error. The issue with this example is that when XKCD is down, `retry()` will reconnect rapidly, bypassing the `pullrate()` control and spamming the API. To avoid this, we can use `connectRate()` transform, which controls the rate at which sinks can connect to the source:
 
 ```ts
+import {
+  pipe, fetch, pullrate, connectRate,
+  tap, finalize, iterate, retry
+} from 'streamlets'
+
+pipe(
+  fetch('http://xkcd.com/info.0.json'),
+  pullrate(5000),
+
+  // we can only attempt reconnecting once every second
+  connectRate(1000),
+
+  tap(() => console.log('XKCD is online!')),
+  finalize(() => console.log('XKCD is offline!')),
+  retry,
+  iterate
+)
 ```
+
+<br><br>
+
+## Debouncing & Throttling
+
+`debounce()` controls the rate at which how much data the source can push.
 
 <br><br>
