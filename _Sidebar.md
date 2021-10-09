@@ -1,0 +1,2 @@
+- [Home](./home)
+- [How to Install](./How-To-Install)
