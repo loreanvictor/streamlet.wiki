@@ -115,7 +115,7 @@ iterate(tapped)
 
 <br><br>
 
-## Transformations
+## Transforms & Pipe
 
 In most cases, you'd need to _transform_ the data coming from the source in some way: you might want to filter some irrelevant data points, or might want to change every incoming value according to some mapping.
 
@@ -161,46 +161,5 @@ pipe(
 // > 60
 // ...
 ```
-
-<br>
-
-The `pullrate()` transform controls the rate at which the source can be pulled:
-
-```ts
-pipe(
-  iterable([1, 2, 3, 4, 5]),
-  pullrate(1000),
-  tap(console.log),
-  iterate
-)
-
-// the values will be logged with one second delay between each.
-// > 1
-// > 2
-// > 3
-// ...
-```
-
-<br>
-
-Which can be combined with `fetch()` (which creates sources from network requests) and `iterate()` to poll an endpoint
-with given rate. For example, this code checks if XKCD is alive every 5 seconds:
-
-```ts
-import { pipe, fetch, pullrate, tap, finalize, iterate } from 'streamlets'
-
-pipe(
-  fetch('http://xkcd.com/info.0.json'),
-  pullrate(5000),
-  tap(() => console.log('XKCD is online!')),
-  finalize(() => console.log('XKCD is offline!')),
-  iterate
-)
-```
-[▶️ Play around on Sandbox](https://codesandbox.io/s/streamlets-xkcd-healtheck-7vpjp?file=/src/index.js)
-
-<br>
-
-> 💡`finalize()` is like `tap()`, but it will only execute when the source has ended the stream (possibly due to an error).
 
 <br><br>
