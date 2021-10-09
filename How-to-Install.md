@@ -32,3 +32,15 @@ Or, you can get it via a CDN:
 ```
 
 <br><br>
+
+<div align="center">
+
+---
+
+[📖 READ NEXT: Getting Started](https://github.com/loreanvictor/streamlet/wiki/getting-started)
+
+---
+
+</div>
+
+<br><br>
