@@ -1,5 +1,3 @@
-# How to Install
-
 You can simply install the `streamlets` package:
 
 ```bash
