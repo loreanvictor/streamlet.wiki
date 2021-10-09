@@ -163,3 +163,11 @@ pipe(
 ```
 
 <br><br>
+
+<div align="center">
+
+[📖 READ NEXT: Flow Control](https://github.com/loreanvictor/streamlet/wiki/flow-control)
+
+</div>
+
+<br><br>
