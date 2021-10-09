@@ -84,7 +84,11 @@ pipe(
 
 <div align="center">
 
+---
+
 [📖 READ NEXT: How to Install](https://github.com/loreanvictor/streamlet/wiki/how-to-install)
+
+---
 
 </div>
 
