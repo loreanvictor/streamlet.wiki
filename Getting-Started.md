@@ -57,7 +57,7 @@ setTimeout(() => obs.start(), 5000)
 
 > 👉 **DON'T** forget to stop observations when you are done!
 >
-> Streams typically hold latch onto some resources while they are being observed.
+> Streams typically hold onto some resources while they are being observed.
 > For example, `interval()`s will keep an interval running while they are being observed.
 > If you do not call `.stop()` on the corresponding observation, the timer will keep running.
 
