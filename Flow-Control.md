@@ -1,6 +1,6 @@
 In many cases you need to control rate and flow of data. For example, you don't want to spam your APIs, or you might want to wait for the user to finish typing before querying their input, etc.
 
-You can control the flow from either side: you can for example control the rate at which data is pushed from a source, or you can control the rate at which sinks connect to a source or pull data. `streamlets` package comes with transforms suitable for both kind of control.
+This control can go both ways: in some cases, you want to control the rate at which some source (like an API endpoint) is pulled. In other cases, you might want to control the rate at which some source pushes data (like user input).
 
 <br>
 
