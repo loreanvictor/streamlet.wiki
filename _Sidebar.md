@@ -3,11 +3,10 @@
 # Streamlets: light-weight event/data streams
 
 - [Home](./home)
-- [How to Install](./How-To-Install)
+- [How to Install](./how-to-install)
 
-<details>
-  <summary>Overview</summary>
+## Overview
 
-  - [Getting Started](./getting-started)
+- [Getting Started](./getting-started)
 
-</details>
+<br>
