@@ -39,7 +39,11 @@ pipe(
   iterate
 )
 ```
-[▶️ Play around on Sandbox](https://codesandbox.io/s/streamlets-xkcd-healtheck-7vpjp?file=/src/index.js)
+<div align="right">
+
+[▶️ Play around in Sandbox](https://codesandbox.io/s/streamlets-xkcd-healtheck-7vpjp?file=/src/index.js)
+
+</div>
 
 <br>
 
@@ -93,6 +97,84 @@ pipe(
 
 ## Debouncing & Throttling
 
-`debounce()` controls the rate at which how much data the source can push.
+`debounce()` controls the rate at which how much data the source can push. It basically blocks the stream and drops all incoming data until the rate at which data is being pushed falls under specified rate:
+
+<details>
+<summary>HTML Code</summary>
+
+```html
+<button>Click Me Rapidly!</button>
+<div></div>
+```
+
+</details>
+
+```ts
+import { pipe, event, debounce, observe, tap } from 'streamlets'
+
+const button = document.querySelector('button')
+const div = document.querySelector('div')
+
+pipe(
+  event(button, 'click'),
+  tap(() => div.textContent = 'Clicking ...'),
+
+  // the stream doesn't get passed here as long as the button
+  // is clicked faster than once per 500ms
+  debounce(500),
+
+  tap(() => div.textContent = 'Tired of clicking?'),
+  observe
+)
+```
+<div align="right">
+
+[▶️ Play around in Sandbox](https://codesandbox.io/s/streamlets-debounce-5rmd1?file=/script.js)
+
+</div>
+
+<br>
+
+> 💡`event()` creates a stream from DOM events.
+
+<br>
+
+`throttle()` also controls the rate at which the source can emit, but instead of blocking the stream, it will simply drop values enough that the rate of incoming data matches the specified rate:
+
+<details>
+<summary>HTML Code</summary>
+
+```html
+<button>Click Me Rapidly!</button>
+<div></div>
+```
+
+</details>
+
+```ts
+import { pipe, event, observe, tap, scan } from 'streamlets'
+
+const button = document.querySelector('button')
+const div = document.querySelector('div')
+
+pipe(
+  event(button, 'click'),
+
+  // no matter how fast you click on the button,
+  // the counter won't increase faster than once per second.
+  throttle(1000),
+
+  scan(c => c + 1, 0),
+  tap(c => div.textContent = c),
+  observe
+)
+```
+<div align="right">
+
+[▶️ Play around in Sandbox](https://codesandbox.io/s/streamlets-throttle-sci4t?file=/script.js)
+
+</div>
+
+> 💡`scan()` accumulates incoming data based on given accumulator. It is like `.reduce()` but for streams.
 
 <br><br>
