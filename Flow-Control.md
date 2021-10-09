@@ -97,7 +97,7 @@ pipe(
 
 ## Debouncing & Throttling
 
-`debounce()` controls the rate at which how much data the source can push. It basically blocks the stream and drops all incoming data until the rate at which data is being pushed falls under specified rate:
+`debounce()` controls the rate at which the source can push data. It blocks the stream and drops all incoming data until the rate of incoming data falls under the specified rate:
 
 <details>
 <summary>HTML Code</summary>
