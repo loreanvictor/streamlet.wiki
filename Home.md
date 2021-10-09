@@ -1,11 +1,3 @@
-<div align="center">
-
-<img src="https://raw.githubusercontent.com/loreanvictor/streamlet/main/misc/logo-cutout.svg" width="128px"/>
-  
-# Streamlets
-
-</div>
-
 Streamlets are utilities for handling pullable, listenable, sync and async streams of data and event. For example, imagine you want to log elements of an array waiting one second between each log. Without streamlets, it would look like this:
 
 ```ts
