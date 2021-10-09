@@ -74,6 +74,10 @@ pipe(
 )
 ```
 
+<div align="right">
+
 [▶️ Play around in Sandbox](https://codesandbox.io/s/streamlets-demo-kv8ww?file=/script.js)
+
+</div>
 
 <br><br>
