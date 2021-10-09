@@ -4,3 +4,10 @@
 
 - [Home](./home)
 - [How to Install](./How-To-Install)
+
+<details>
+  <summary>Overview</summary>
+
+  - [Getting Started](./getting-started)
+
+</details>
