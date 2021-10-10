@@ -75,12 +75,17 @@ pipe(
 
 </div>
 
+> 💡 In this example, when a new timer is created, the old timer is stopped and discarded. `flatten()` always _cancels_ (stops) the last
+> inner source before starting the next one emitted by the outer source.
+
+<br>
 
 ## Mid-Flight Switching
 
-In previous example, when a new timer is created, the old timer is stopped and discarded. `flatten()` always stops the last
-inner source before starting the next one emitted by the outer source. This behavior comes in pretty handy when we are creating
-API requests per user input, which is one of the most common use cases of higher-order streams:
+The cancelling behavior of `flatten()` comes in pretty handy when we are creating
+API requests per user input, which is one of the most common use cases of higher-order streams. In the following example,
+if the user changes the input while we've already made a request, the mid-flight request will be cancelled automatically
+and a new request for the new input will be made:
 
 <details>
 <summary>HTML Code</summary>
@@ -125,3 +130,7 @@ pipe(
 [![Try in Sandbox](https://raw.githubusercontent.com/loreanvictor/streamlet/main/misc/wiki-playground-btn.svg)](https://codesandbox.io/s/streamlets-demo-kv8ww?file=/script.js)
 
 </div>
+
+> 💡 `promise()` creates a source from a `Promise`.
+
+<br><br>
