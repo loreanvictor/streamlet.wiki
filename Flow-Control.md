@@ -178,3 +178,15 @@ pipe(
 > 💡`scan()` accumulates incoming data based on given accumulator. It is like `.reduce()` but for streams.
 
 <br><br>
+
+<div align="center">
+
+---
+
+[📖 READ NEXT: Flow Control](https://github.com/loreanvictor/streamlet/wiki/flow-control)
+
+---
+
+</div>
+
+<br><br>
