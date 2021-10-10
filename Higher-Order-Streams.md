@@ -75,8 +75,8 @@ pipe(
 
 </div>
 
-> 💡 In this example, when a new timer is created, the old timer is stopped and discarded. `flatten()` always _cancels_ (stops) the last
-> inner source before starting the next one emitted by the outer source.
+☝️ In this example, when a new timer is created, the old timer is stopped and discarded. `flatten()` always _cancels_ (stops) the last
+inner source before starting the next one emitted by the outer source.
 
 <br>
 
