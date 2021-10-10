@@ -12,7 +12,7 @@ const higherOrderStream = iterable([
 
 <br>
 
-The `flatten()` transform flattens higher order streams. It will subscribe to the outer stream and then subscribe to
+The `flatten()` transform flattens higher order streams. It will connect to the outer stream and then connect to
 the last emitted inner stream.
 
 ```ts
