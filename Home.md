@@ -76,7 +76,7 @@ pipe(
 
 <div align="right">
 
-[▶️ Play around in Sandbox](https://codesandbox.io/s/streamlets-demo-kv8ww?file=/script.js)
+[![Try in Sandbox](https://raw.githubusercontent.com/loreanvictor/streamlet/main/misc/wiki-playground-btn.svg)](https://codesandbox.io/s/streamlets-demo-kv8ww?file=/script.js)
 
 </div>
 
