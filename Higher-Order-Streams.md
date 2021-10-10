@@ -134,3 +134,15 @@ pipe(
 > 💡 `promise()` creates a source from a `Promise`.
 
 <br><br>
+
+<div align="center">
+
+---
+
+[📖 READ NEXT: Shared Sources & Subjects](https://github.com/loreanvictor/streamlet/wiki/shared-sources-&-subjects)
+
+---
+
+</div>
+
+<br><br>
