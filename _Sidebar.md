@@ -10,5 +10,6 @@
 - [Getting Started](./getting-started)
 - [Flow Control](./flow-control)
 - [Higher-Order Streams](./higher-order-streams)
+- [Shared Sources & Subjects](./shared-sources-&-subjects)
 
 <br>
