@@ -41,7 +41,7 @@ pipe(
 ```
 <div align="right">
 
-[▶️ Play around in Sandbox](https://codesandbox.io/s/streamlets-xkcd-healtheck-7vpjp?file=/src/index.js)
+[![Try in Sandbox](https://raw.githubusercontent.com/loreanvictor/streamlet/main/misc/wiki-playground-btn.svg)](https://codesandbox.io/s/streamlets-xkcd-healtheck-7vpjp?file=/src/index.js)
 
 </div>
 
@@ -129,7 +129,7 @@ pipe(
 ```
 <div align="right">
 
-[▶️ Play around in Sandbox](https://codesandbox.io/s/streamlets-debounce-5rmd1?file=/script.js)
+[![Try in Sandbox](https://raw.githubusercontent.com/loreanvictor/streamlet/main/misc/wiki-playground-btn.svg)](https://codesandbox.io/s/streamlets-debounce-5rmd1?file=/script.js)
 
 </div>
 
@@ -171,7 +171,7 @@ pipe(
 ```
 <div align="right">
 
-[▶️ Play around in Sandbox](https://codesandbox.io/s/streamlets-throttle-sci4t?file=/script.js)
+[![Try in Sandbox](https://raw.githubusercontent.com/loreanvictor/streamlet/main/misc/wiki-playground-btn.svg)](https://codesandbox.io/s/streamlets-throttle-sci4t?file=/script.js)
 
 </div>
 
