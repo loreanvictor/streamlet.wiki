@@ -1,4 +1,4 @@
-<img src="https://raw.githubusercontent.com/loreanvictor/streamlet/main/misc/logo-cutout.svg" width="256px"/>
+<img src="https://raw.githubusercontent.com/loreanvictor/streamlet/main/misc/logo-lines.svg" width="256px"/>
   
 # Streamlets: light-weight event/data streams
 
