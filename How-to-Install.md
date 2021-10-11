@@ -6,34 +6,60 @@ npm i streamlets
 
 <br>
 
-On [Deno](https://deno.land) or on modern browsers,
-you can also directly import it from [Skypack](https://www.skypack.dev):
+On modern browsers or [Deno](https://deno.land),
+you can directly import it from [Skypack](https://www.skypack.dev):
 
-```ts
-// deno
-import { pipe, interval, tap, observe } from 'https://cdn.skypack.dev/streamlets'
-
-// ...
-```
 ```html
-// browser
+<!-- browser -->
 <script type="module">
   import { pipe, interval, tap, observe } from 'https://cdn.skypack.dev/streamlets'
 
   // ...
 </script>
 ```
+```ts
+// deno
+import { pipe, interval, tap, observe } from 'https://cdn.skypack.dev/streamlets'
+
+// ...
+```
+
+> 👉 **IMPORTANT**
+>
+> For use in production, always use a [pinned URL](https://docs.skypack.dev/skypack-cdn/api-reference/pinned-urls-optimized).
+> You can generate one by opening [this link](https://cdn.skypack.dev/streamlets).
 
 <br>
 
 ## Environment
 
-Some utilities depend on [`AbortController`](https://developer.mozilla.org/en-US/docs/Web/API/AbortController). It is already implemented in [most modern browsers](https://caniuse.com/?search=AbortController) and in Node v15 upwards. If you are 
+Some utilities depend on [`AbortController`](https://developer.mozilla.org/en-US/docs/Web/API/AbortController). It is already implemented in [most modern browsers](https://caniuse.com/?search=AbortController), in Deno and in Node 15.0.0 upwards. For older environments, you can use [this polyfill](https://www.npmjs.com/package/yet-another-abortcontroller-polyfill). If your Node version is under 14.5.0, you also would need [a polyfill for `EventTarget`](https://www.npmjs.com/package/event-target-polyfill):
+
+```bash
+npm i event-target-polyfill yet-another-abortcontroller-polyfill
+```
+```js
+import 'event-target-polyfill'
+import 'yet-another-abortcontroller-polyfill'
+
+// ...
+```
+
+Additionally, `fetch()` utility relies on the native [`fetch()`](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API), which is absent from Node. You can use [`isomorphic-fetch`](https://www.npmjs.com/package/isomorphic-fetch) to bridge that gap:
+
+```bash
+npm i isomorphic-fetch
+```
+```js
+import 'isomorphic-fetch'
+
+// ...
+```
 
 <br>
 
-## Alternative Methods
-Or, you can get it via a CDN:
+## Installing via CDN
+You can also get the bundle from a CDN like [UNPKG](https://unpkg.com), though this method is only recommended for browsers not supporting [JavaScript Modules](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules) (which are pretty rare):
 
 ```html
 <script src="https://unpkg.com/streamlets@0.1.0/dist/bundles/streamlet.es6.min.js"></script>
@@ -45,6 +71,8 @@ Or, you can get it via a CDN:
   // ...
 </script>
 ```
+
+In this, you will also need all [these polyfills](#environment).
 
 <br><br>
 
