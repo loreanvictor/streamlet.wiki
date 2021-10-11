@@ -1,4 +1,4 @@
-You can simply install the `streamlets` package:
+Install the `streamlets` package (via [NPM](https://www.npmjs.com/package/streamlets) or [yarn](https://yarnpkg.com/package/streamlets)):
 
 ```bash
 npm i streamlets
@@ -6,9 +6,17 @@ npm i streamlets
 
 <br>
 
-Or you can import it via a URL (thanks to [Skypack](https://www.skypack.dev)):
+On [Deno](https://deno.land) or on modern browsers,
+you can also directly import it from [Skypack](https://www.skypack.dev):
 
+```ts
+// deno
+import { pipe, interval, tap, observe } from 'https://cdn.skypack.dev/streamlets'
+
+// ...
+```
 ```html
+// browser
 <script type="module">
   import { pipe, interval, tap, observe } from 'https://cdn.skypack.dev/streamlets'
 
@@ -18,6 +26,13 @@ Or you can import it via a URL (thanks to [Skypack](https://www.skypack.dev)):
 
 <br>
 
+## Environment
+
+Some utilities depend on [`AbortController`](https://developer.mozilla.org/en-US/docs/Web/API/AbortController). It is already implemented in [most modern browsers](https://caniuse.com/?search=AbortController) and in Node v15 upwards. If you are 
+
+<br>
+
+## Alternative Methods
 Or, you can get it via a CDN:
 
 ```html
