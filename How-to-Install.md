@@ -62,7 +62,7 @@ import 'isomorphic-fetch'
 You can also get the bundle from a CDN like [UNPKG](https://unpkg.com), though this method is only recommended for browsers not supporting [JavaScript Modules](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules) (which are [pretty rare](https://caniuse.com/?search=modules)):
 
 ```html
-<script src="https://unpkg.com/streamlets/dist/bundles/streamlet.es6.min.js"></script>
+<script src="https://unpkg.com/streamlets/dist/bundles/streamlet.es5.min.js"></script>
 <script>
   const {
     interval, pipe, tap, startWith, observe,
