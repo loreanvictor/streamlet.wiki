@@ -116,7 +116,7 @@ setTimeout(() => obs1.start(), 5000)
 
 ## Subjects
 
-A `Subject` is a shared source which is also a sink, i.e. you can feed values to it the same way you would with any sink:
+A `Subject` is a shared source which is also a sink, i.e. you can feed values to it manually:
 ```ts
 import { Subject, pipe, tap, observe } from 'streamlets'
 
@@ -134,3 +134,47 @@ sub.receive(42)
 // > 42
 ```
 
+<br>
+
+Or you can connect it to another source via `connect()` utility:
+
+```ts
+import { pipe, Subject, interval, tap, map, connect, observe } from 'streamlets'
+
+const subject = new Subject()
+
+pipe(
+  interval(1000),
+  map(x => x * 2),
+  tap(console.log),
+
+  // connect subject to the source so it reads its values
+  connect(subject)
+)
+
+pipe(
+  // subject also acts as a source, emitting all values
+  // it receives to its observers
+  subject,
+
+  tap(x => console.log('Also: ' + x)),
+  observe
+)
+
+subject.receive('Before timer')
+
+// > Also: Before timer
+// > 0
+// > Also: 0
+// > 2
+// > Also: 2
+// ...
+```
+
+<div align="right">
+
+[![Try in Sandbox](https://raw.githubusercontent.com/loreanvictor/streamlet/main/misc/wiki-playground-btn.svg)](https://codesandbox.io/s/streamlets-subject-zkqix?file=/src/index.js)
+
+</div>
+
+Using the `replay()` transform, you can also read its last emitted value synchronously:
