@@ -72,7 +72,7 @@ You can also get the bundle from a CDN like [UNPKG](https://unpkg.com), though t
 </script>
 ```
 
-In this, you will also need all [these polyfills](#environment).
+In such an environment, you will also need all of [these polyfills](#environment).
 
 <br><br>
 
