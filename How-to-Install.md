@@ -45,7 +45,7 @@ import 'yet-another-abortcontroller-polyfill'
 // ...
 ```
 
-Additionally, `fetch()` utility relies on the native [`fetch()`](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API), which is absent from Node. You can use [`isomorphic-fetch`](https://www.npmjs.com/package/isomorphic-fetch) to bridge that gap:
+Additionally, `fetch()` utility relies on the [native `fetch()`](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API), which is absent from Node. You can use [`isomorphic-fetch`](https://www.npmjs.com/package/isomorphic-fetch) to bridge that gap:
 
 ```bash
 npm i isomorphic-fetch
