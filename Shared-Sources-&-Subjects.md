@@ -113,3 +113,24 @@ setTimeout(() => obs1.start(), 5000)
 > This means that for example, if all observations of a shared timer pause, the shared timer itself will pause too.
 
 <br>
+
+## Subjects
+
+A `Subject` is a shared source which is also a sink, i.e. you can feed values to it the same way you would with any sink:
+```ts
+import { Subject, pipe, tap, observe } from 'streamlets'
+
+const sub = new Subject()
+pipe(
+  sub,
+  tap(console.log),
+  observe
+)
+
+sub.receive(1)
+// > 1
+
+sub.receive(42)
+// > 42
+```
+
