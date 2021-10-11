@@ -58,7 +58,7 @@ import 'isomorphic-fetch'
 
 <br>
 
-## Installing via CDN
+## Ancient Browsers
 You can also get the bundle from a CDN like [UNPKG](https://unpkg.com), though this method is only recommended for browsers not supporting [JavaScript Modules](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules) (which are pretty rare):
 
 ```html
