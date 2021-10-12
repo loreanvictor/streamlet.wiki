@@ -183,9 +183,19 @@ import { replay, Subject, observe } from 'streamlets'
 
 const subject = replay(new Subject())
 
+// IMPORTANT:
+// if you do not observe the subject, then
+// the values won't be tracked as well.
 observe(subject)
 
 subject.receive(42)
+
 console.log(subject.last)
 // > 42
 ```
+
+<br>
+
+> 💡 `replay()` transform will also emit the latest value to new observers.
+
+<br><br>
