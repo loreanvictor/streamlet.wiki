@@ -177,4 +177,15 @@ subject.receive('Before timer')
 
 </div>
 
-Using the `replay()` transform, you can also read its last emitted value synchronously:
+Using the `replay()` transform, you can also read the last emitted value of a subject (or any other source for that matter) synchronously:
+```ts
+import { replay, Subject, observe } from 'streamlets'
+
+const subject = replay(new Subject())
+
+observe(subject)
+
+subject.receive(42)
+console.log(subject.last)
+// > 42
+```
