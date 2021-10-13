@@ -11,5 +11,6 @@
 - [Flow Control](./flow-control)
 - [Higher-Order Streams](./higher-order-streams)
 - [Shared Sources & Subjects](./shared-sources-&-subjects)
+- [Custom Sources & Sinks](./custom-sources-&-sinks)
 
 <br>
