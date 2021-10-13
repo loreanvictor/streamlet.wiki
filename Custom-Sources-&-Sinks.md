@@ -31,3 +31,15 @@ interface Sink<T> {
   end(reason?: unknown)
 }
 ```
+
+<br><br>
+
+<div align="center">
+
+---
+
+[📖 READ NEXT: Shared Sources & Subjects](https://github.com/loreanvictor/streamlet/wiki/shared-sources-&-subjects)
+
+---
+
+</div>
