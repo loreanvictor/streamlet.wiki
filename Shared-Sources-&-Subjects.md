@@ -199,3 +199,13 @@ console.log(subject.last)
 > 💡 `replay()` transform will also emit the latest value to new observers.
 
 <br><br>
+
+<div align="center">
+
+---
+
+[📖 READ NEXT: Shared Sources & Subjects](https://github.com/loreanvictor/streamlet/wiki/shared-sources-&-subjects)
+
+---
+
+</div>
