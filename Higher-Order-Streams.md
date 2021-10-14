@@ -12,7 +12,7 @@ const higherOrderStream = iterable([
 
 <br>
 
-The `flatten()` transform flattens higher order streams. It will connect to the outer stream and then connect to
+The [`flatten()`](./flatten) transform flattens higher order streams. It will connect to the outer stream and then connect to
 the last emitted inner stream.
 
 ```ts
@@ -75,14 +75,14 @@ pipe(
 
 </div>
 
-☝️ In this example, when a new timer is created, the old timer is stopped and discarded. `flatten()` always _cancels_ (stops) the last
+☝️ In this example, when a new timer is created, the old timer is stopped and discarded. [`flatten()`](./flatten) always _cancels_ (stops) the last
 inner source before starting the next one emitted by the outer source.
 
 <br>
 
 ## Mid-Flight Switching
 
-The cancelling behavior of `flatten()` comes in pretty handy when we are creating
+The cancelling behavior of [`flatten()`](./flatten) comes in pretty handy when we are creating
 API requests per user input, which is one of the most common use cases of higher-order streams. In the following example,
 if the user changes the input while we've already made a request, the mid-flight request will be cancelled automatically
 and a new request for the new input will be made:
@@ -131,7 +131,7 @@ pipe(
 
 </div>
 
-> 💡 `promise()` creates a source from a `Promise`.
+> 💡 [`promise()`](./promise) creates a source from a [`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise).
 
 <br><br>
 
