@@ -78,7 +78,7 @@ interface Talkback {
 
 ## Example: A Random Source
 
-The `streamlets` package provides `source()` and `talkback()` utilities to assist with creating custom sources. For example, this is a source that will respond with a random number when ever it is requested:
+The `streamlets` package provides [`source()`](./source) and [`talkback()`](./talkback) utilities to assist with creating custom sources. For example, this is a source that will respond with a random number when ever it is requested:
 
 ```ts
 // random.js
@@ -216,7 +216,7 @@ o2.request()
 ### Example: Pauser Sink
 
 In this example, we create a custom sink that pauses the source for given duration after every N values it receives.
-Similar to `source()` and `talkback()`, the `sink()` utility can be used for creating custom sinks:
+Similar to [`source()`](./source) and [`talkback()`](./talkback), the [`sink()`](./sink) utility can be used for creating custom sinks:
 
 ```ts
 // pauser-sink.js
