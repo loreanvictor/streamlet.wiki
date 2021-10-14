@@ -73,3 +73,44 @@ interface Talkback {
   stop(reason?: unknown)
 }
 ```
+
+<br>
+
+## Example: A Random Source
+
+The `streamlets` package provides `source()` and `talkback()` utilities to assist with creating custom sources. For example, this is a source that will respond with a random number when ever it is requested:
+
+```ts
+// random.js
+import { source, talkback } from 'streamlets'
+
+export const random = source(sink => {
+  sink.greet(talkback({
+    request() {
+      sink.receive(Math.random())
+    }
+  }))
+})
+```
+
+Which can then be used like any other (pullable) source:
+
+```ts
+import { pipe, tap, iterate, pullrate } from 'streamlets'
+import { random } from './random.js'
+
+pipe(
+  random,
+  pullrate(1000),
+  tap(console.log),
+  iterate
+)
+
+// Will log a random number every second.
+```
+
+<div align="right">
+
+[![Try in Sandbox](https://raw.githubusercontent.com/loreanvictor/streamlet/main/misc/wiki-playground-btn.svg)](https://codesandbox.io/s/streamlets-random-source-u4h7u?file=/src/random.js)
+
+</div>
