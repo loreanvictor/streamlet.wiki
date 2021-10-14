@@ -15,9 +15,61 @@
 
 ### API
 
-- [Sources](./sources)
-- [Sinks](./sinks)
-- [Transforms](./transforms)
-- [Utilities](./utilities)
+- <details><summary><a href="./sources">Sources</a></summary>
+
+  - [of](./of)
+  - [iterable](./iterable)
+  - [interval](./interval)
+  - [promise](./promise)
+  - [event](./event)
+  - [fetch](./fetch)
+  - [Subject](./subject)
+  - [merge](./merge)
+  - [combine](./combine)
+  - [expr](./expr)
+
+  </details>
+
+- <details><summary><a href="./sinks">Sinks</a></summary>
+
+  - [observe](./observe)
+  - [iterate](./iterate)
+  - [notify](./notify)
+  - [tap](./tap)
+  - [finalize](./finalize)
+  - [greet](./greet)
+
+  </details>
+
+- <details><summary><a href="./transforms">Transforms</a></summary>
+
+  - [map](./map)
+  - [filter](./filter)
+  - [take](./take)
+  - [startWith](./start-with)
+  - [distinct](./distinct)
+  - [scan](./scan)
+  - [flatten](./flatten)
+  - [share](./share)
+  - [replay](./replay)
+  - [debounce](./debounce)
+  - [throttle](./throttle)
+  - [connectRate](./connect-rate)
+  - [stream](./stream)
+  - [pullBuffer](./pull-buffer)
+
+  </details>
+
+- <details><summary><a href="./utilities">Utilities</a></summary>
+
+  - [pipe](./pipe)
+  - [connect](./connect)
+  - [source](./source)
+  - [sink](./sink)
+  - [talkback](./talkback)
+  - [wait](./wait)
+  - [Multiplexer](./multiplexer)
+
+  </details>
 
 <br>
