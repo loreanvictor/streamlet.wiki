@@ -158,7 +158,9 @@ export const sinkAnnouncer = () => {
   })
 }
 ```
-Which can be used like this:
+
+<details><summary>Usage Code</summary>
+
 ```ts
 import { pipe, tap, observe } from 'streamlets'
 import { sinkAnnouncer } from './sink-announcer.js'
@@ -203,8 +205,74 @@ o2.request()
 // > [1] Sink #2 requested data.
 ```
 
+</details>
+
 <div align="right">
 
-[![Try in Sandbox](https://raw.githubusercontent.com/loreanvictor/streamlet/main/misc/wiki-playground-btn.svg)](https://codesandbox.io/s/streamlets-sink-announcer-kdjcc)
+[![Try in Sandbox](https://raw.githubusercontent.com/loreanvictor/streamlet/main/misc/wiki-playground-btn.svg)](https://codesandbox.io/s/streamlets-sink-announcer-kdjcc?file=/src/sink-announcer.js)
 
 </div>
+
+### Example: Pauser Sink
+
+In this example, we create a custom sink that pauses the source for given duration after every N values it receives.
+Similar to `source()` and `talkback()`, the `sink()` utility can be used for creating custom sinks:
+
+```ts
+// pauser-sink.js
+import { sink } from 'streamlets'
+
+export const pauserSink = (N, pause) => {
+  let talkback
+  let count = 0
+
+  return sink({
+    greet(tb) {
+      talkback = tb
+      talkback.start()
+    },
+
+    receive() {
+      count++
+      if (count >= N) {
+        count = 0
+        talkback.stop()
+        setTimeout(() => talkback.start(), pause)
+      }
+    }
+  })
+}
+```
+
+<details><summary>Usage Code</summary>
+
+```ts
+import { pipe, interval, tap, connect } from 'streamlets'
+import { pauserSink } from './pauser-sink.js'
+
+pipe(
+  interval(100),
+  tap(console.log),
+  connect(pauserSink(3, 1000))  // --> pause for a second after each 3 values
+)
+
+// > 0
+// > 1
+// > 2
+// ---> pause here
+// > 3
+// > 4
+// > 5
+// ---> pause here
+// ...
+```
+
+</details>
+
+<div align="right">
+
+[![Try in Sandbox](https://raw.githubusercontent.com/loreanvictor/streamlet/main/misc/wiki-playground-btn.svg)](https://codesandbox.io/s/streamlets-pauser-sink-3bom0?file=/src/pauser-sink.js)
+
+</div>
+
+<br><br>
