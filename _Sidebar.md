@@ -52,6 +52,7 @@
   - [flatten](./flatten)
   - [share](./share)
   - [replay](./replay)
+  - [retry](./retry)
   - [debounce](./debounce)
   - [throttle](./throttle)
   - [connectRate](./connect-rate)
