@@ -204,7 +204,7 @@ console.log(subject.last)
 
 ---
 
-[📖 READ NEXT: Shared Sources & Subjects](https://github.com/loreanvictor/streamlet/wiki/shared-sources-&-subjects)
+[📖 READ NEXT: Custom Sources & Sinks](https://github.com/loreanvictor/streamlet/wiki/custom-sources-&-sinks)
 
 ---
 
