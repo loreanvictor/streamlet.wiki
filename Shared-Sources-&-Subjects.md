@@ -1,4 +1,4 @@
-Typically sources are not shared. For example, `interval()` creates a new timer per observation:
+Typically sources are not shared. For example, [`interval()`](./interval) creates a new timer per observation:
 
 ```ts
 const src = tap(interval(1000), console.log)
@@ -36,7 +36,7 @@ setTimeout(() => obs1.start(), 5000)
 
 <br>
 
-The `share()` transform will share a source amongst all observations:
+The [`share()`](./share) transform will share a source amongst all observations:
 
 ```ts
 import { share, interval, observe, tap } from 'streamlets'
@@ -59,7 +59,7 @@ const obs2 = observe(shared)
 
 <br>
 
-> 🚀 `share()` can be used as an optimization tool: if you have heavy computation in your stream, sharing it
+> 🚀 [`share()`](./share) can be used as an optimization tool: if you have heavy computation in your stream, sharing it
 > ensures that those computations will be executed only once per data point from source.
 
 <br>
@@ -107,7 +107,7 @@ setTimeout(() => obs1.start(), 5000)
 
 </div>
 
-> ℹ️ `share()` will connect to the original source only once, and will _multicast_ all incoming data amongst its own sinks.
+> ℹ️ [`share()`](./share) will connect to the original source only once, and will _multicast_ all incoming data amongst its own sinks.
 > When it has no sinks (all sinks stop observing it), it will also stop the connection to the original source.
 >
 > This means that for example, if all observations of a shared timer pause, the shared timer itself will pause too.
@@ -116,7 +116,7 @@ setTimeout(() => obs1.start(), 5000)
 
 ## Subjects
 
-A `Subject` is a shared source which is also a sink, i.e. you can feed values to it manually:
+A [`Subject`](./subject) is a shared source which is also a sink, i.e. you can feed values to it manually:
 ```ts
 import { Subject, pipe, tap, observe } from 'streamlets'
 
@@ -136,7 +136,7 @@ sub.receive(42)
 
 <br>
 
-Or you can connect it to another source via `connect()` utility:
+Or you can connect it to another source via [`connect()`](./connect) utility:
 
 ```ts
 import { pipe, Subject, interval, tap, map, connect, observe } from 'streamlets'
@@ -177,7 +177,7 @@ subject.receive('Before timer')
 
 </div>
 
-Using the `replay()` transform, you can also read the last emitted value of a subject (or any other source for that matter) synchronously:
+Using the [`replay()`](./replay) transform, you can also read the last emitted value of a subject (or any other source for that matter) synchronously:
 ```ts
 import { replay, Subject, observe } from 'streamlets'
 
@@ -196,7 +196,7 @@ console.log(subject.last)
 
 <br>
 
-> 💡 `replay()` transform will also emit the latest value to new observers.
+> 💡 [`replay()`](./replay) transform will also emit the latest value to new observers.
 
 <br><br>
 
