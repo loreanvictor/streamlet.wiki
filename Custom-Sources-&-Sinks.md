@@ -114,3 +114,97 @@ pipe(
 [![Try in Sandbox](https://raw.githubusercontent.com/loreanvictor/streamlet/main/misc/wiki-playground-btn.svg)](https://codesandbox.io/s/streamlets-random-source-u4h7u?file=/src/random.js)
 
 </div>
+
+## Example: Sink Announcer Source 
+
+In this example, we create a custom source that announces what a sink does to all other sinks:
+
+```ts
+// sink-announcer.js
+import { source, talkback } from 'streamlets'
+
+export const sinkAnnouncer = () => {
+  const connected = []
+  const active = []
+
+  const announce = (msg, originator) => {
+    active.forEach((sink) => {
+      if (sink !== originator) sink.receive(msg)
+    })
+  }
+
+  return source((sink) => {
+    const index = connected.length
+    announce(`Sink #${index} connected.`)
+    connected.push(sink)
+
+    sink.greet(
+      talkback({
+        start() {
+          announce(`Sink #${index} started.`)
+          active.push(sink)
+        },
+
+        request() {
+          announce(`Sink #${index} requested data.`, sink)
+        },
+
+        stop() {
+          active.splice(active.indexOf(sink), 1)
+          announce(`Sink #${index} stopped.`)
+        }
+      })
+    )
+  })
+}
+```
+Which can be used like this:
+```ts
+import { pipe, tap, observe } from 'streamlets'
+import { sinkAnnouncer } from './sink-announcer.js'
+
+const src = sinkAnnouncer()
+
+pipe(src, tap(console.log), observe)
+
+const o1 = pipe(
+  src,
+  tap((x) => console.log(`[1] ${x}`)),
+  observe
+)
+
+// > Sink #1 connected.
+// > Sink #1 started.
+
+const o2 = pipe(
+  src,
+  tap((x) => console.log(`[2] ${x}`)),
+  observe
+)
+
+// > Sink #2 connected.
+// > [1] Sink #2 connected.
+// > Sink #2 started.
+// > [1] Sink #2 started.
+
+o1.stop()
+
+// > Sink #1 stopped.
+// > [2] Sink #1 stopped.
+
+o1.start()
+
+// > Sink #1 started.
+// > [2] Sink #1 started.
+
+o2.request()
+
+// > Sink #2 requested data.
+// > [1] Sink #2 requested data.
+```
+
+<div align="right">
+
+[![Try in Sandbox](https://raw.githubusercontent.com/loreanvictor/streamlet/main/misc/wiki-playground-btn.svg)](https://codesandbox.io/s/streamlets-sink-announcer-kdjcc)
+
+</div>
