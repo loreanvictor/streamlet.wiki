@@ -6,7 +6,7 @@ This control can go both ways: in some cases, you want to control the rate at wh
 
 ## Pull Rate & Connect Rate
 
-The `pullrate()` transform controls the rate at which the source can be pulled:
+The [`pullrate()`](./pullrate) transform controls the rate at which the source can be pulled:
 
 ```ts
 pipe(
@@ -25,7 +25,7 @@ pipe(
 
 <br>
 
-It can be combined with `fetch()` (which creates sources from network requests) and `iterate()` to poll an endpoint
+It can be combined with [`fetch()`](./fetch) (which creates sources from network requests) and [`iterate()`](./iterate) to poll an endpoint
 with given rate. For example, this code checks if XKCD is alive every 5 seconds:
 
 ```ts
@@ -47,11 +47,11 @@ pipe(
 
 <br>
 
-> 💡`finalize()` is like `tap()`, but it will only execute when the source has ended the stream (possibly due to an error).
+> 💡[`finalize()`](./finalize) is like [`tap()`](./tap), but it will only execute when the source has ended the stream (possibly due to an error).
 
 <br>
 
-In this example, if XKCD is down, `fetch()` will emit an error and the stream will end. If we want to retry to see when XKCD will be back up, we can use the `retry()` transform:
+In this example, if XKCD is down, [`fetch()`](./fetch) will emit an error and the stream will end. If we want to retry to see when XKCD will be back up, we can use the [`retry()`](./retry) transform:
 
 ```ts
 import { pipe, fetch, pullrate, tap, finalize, iterate, retry } from 'streamlets'
@@ -71,7 +71,7 @@ pipe(
 
 <br>
 
-`retry()` operator will reconnect the sink to the source whenever the source ends the stream due to an error. The issue with this example is that when XKCD is down, `retry()` will reconnect rapidly, bypassing the `pullrate()` control and spamming the API. To avoid this, we can use `connectRate()` transform, which controls the rate at which sinks can connect to the source:
+[`retry()`](./retry) operator will reconnect the sink to the source whenever the source ends the stream due to an error. The issue with this example is that when XKCD is down, [`retry()`](./retry) will reconnect rapidly, bypassing the [`pullrate()`](./pullrate) control and spamming the API. To avoid this, we can use [`connectRate()`](./connect-rate) transform, which controls the rate at which sinks can connect to the source:
 
 ```ts
 import {
@@ -97,7 +97,7 @@ pipe(
 
 ## Debouncing & Throttling
 
-`debounce()` controls the rate at which the source can push data. It blocks the stream and drops all incoming data until the rate of incoming data falls under the specified rate:
+[`debounce()`](./debounce) controls the rate at which the source can push data. It blocks the stream and drops all incoming data until the rate of incoming data falls under the specified rate:
 
 <details>
 <summary>HTML Code</summary>
@@ -135,11 +135,11 @@ pipe(
 
 <br>
 
-> 💡`event()` creates a stream from DOM events.
+> 💡[`event()`](./event) creates a stream from DOM events.
 
 <br>
 
-`throttle()` also controls the rate at which the source can emit, but instead of blocking the stream, it will simply drop values enough that the rate of incoming data matches the specified rate:
+[`throttle()`](./throttle) also controls the rate at which the source can emit, but instead of blocking the stream, it will simply drop values enough that the rate of incoming data matches the specified rate:
 
 <details>
 <summary>HTML Code</summary>
@@ -175,7 +175,7 @@ pipe(
 
 </div>
 
-> 💡`scan()` accumulates incoming data based on given accumulator. It is like `.reduce()` but for streams.
+> 💡[`scan()`](./scan) accumulates incoming data based on given accumulator. It is like [`.reduce()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/Reduce) but for streams.
 
 <br><br>
 
