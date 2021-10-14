@@ -35,7 +35,7 @@ observe(tapped)
 
 <br>
 
-`observe()` returns an `Observation`, which can be stopped and restarted at will:
+[`observe()`](./observe) returns an [`Observation`](./observe#observation), which can be stopped and restarted at will:
 
 ```ts
 const src = interval(1000)
@@ -58,16 +58,16 @@ setTimeout(() => obs.start(), 5000)
 > 👉 **DON'T** forget to stop observations when you are done!
 >
 > Streams typically hold onto some resources while they are being observed.
-> For example, `interval()`s will keep an interval running while they are being observed.
+> For example, [`interval()`](./interval)'s will keep an interval running while they are being observed.
 > If you do not call `.stop()` on the corresponding observation, the timer will keep running.
 
 <br><br>
 
 ## Pullables and Listenables
 
-In the example above, `interval()` returns a timer that will automatically push values every second. This is a _listenable_ source, which means it will _push_ data without being asked to.
+In the example above, [`interval()`](./interval) returns a timer that will automatically push values every second. This is a _listenable_ source, which means it will _push_ data without being asked to.
 
-Some sources might be _pullable_ instead, i.e. they might wait for someone _pulling_ data before sending it. For example, `iterable()` creates pullable sources from iterables (arrays, iterators, generators):
+Some sources might be _pullable_ instead, i.e. they might wait for someone _pulling_ data before sending it. For example, [`iterable()`](./iterable) creates pullable sources from iterables (arrays, iterators, generators):
 
 ```ts
 import { iterable, tap, observe } from 'streamlets'
@@ -81,7 +81,7 @@ observe(src)
 
 <br>
 
-`observe()` will not pull on the source by its own, but you can request data via the returned `Observation`:
+[`observe()`](./observe) will not pull on the source by its own, but you can request data via the returned [`Observation`](./observe#observation):
 ```ts
 const src = iterable([1, 2, 3, 4, 5])
 const tapped = tap(src, x => console.log(x))
@@ -97,7 +97,7 @@ obs.request()
 
 <br>
 
-Alternatively, you can use `iterate()`, which will pull the source on initialization and after receiving each data point:
+Alternatively, you can use [`iterate()`](./iterate), which will pull the source on initialization and after receiving each data point:
 
 ```ts
 import { iterable, tap, iterate } from 'streamlet'
@@ -111,7 +111,7 @@ iterate(tapped)
 
 <br>
 
-> 💡 `iterate()` returns an `Iteration` which can be stopped and restarted similar to an `Observation`.
+> 💡 [`iterate()`](./iterate) returns an [`Iteration`](./iterate#iteration) which can be stopped and restarted similar to an [`Observation`](./observe#observation).
 
 <br><br>
 
@@ -142,7 +142,7 @@ observe(tapped)
 
 <br>
 
-To make these transformation chains shorter and more readable, you can use the `pipe()` utility:
+To make these transformation chains shorter and more readable, you can use the [`pipe()`](./pipe) utility:
 
 ```ts
 import { interval, observe, tap, map, filter, pipe } from 'streamlet'
