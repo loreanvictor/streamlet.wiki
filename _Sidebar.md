@@ -13,4 +13,15 @@
 - [Shared Sources & Subjects](./shared-sources-&-subjects)
 - [Custom Sources & Sinks](./custom-sources-&-sinks)
 
-<br>
+### Sources
+
+- [`of()`](./of)
+- [`iterable()`](./iterable)
+- [`promise()`](./promise)
+- [`event()`](./event)
+- [`interval()`](./interval)
+- [`fetch()`](./fetch)
+- [`merge()`](./merge)
+- [`combine()`](./combine)
+- [`expr()`](./expr)
+- [`Subject`](./subject)
