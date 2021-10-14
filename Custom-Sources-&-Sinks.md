@@ -21,13 +21,55 @@ pipe(
 Any object can act as a source or a sink, as long as it implements the corresponding interfaces and responds according to the [streamlet protocol](https://github.com/loreanvictor/streamlet/blob/main/docs/protocol.md):
 ```ts
 interface Source<T> {
+  //
+  // 1️⃣ this is called at the start of the process (by outside code).
+  // the next step is for the source to "greet" this sink.
+  //
   connect(sink: Sink<T>)
 }
 ```
 ```ts
 interface Sink<T> {
+  //
+  // 2️⃣ after connecting, the source greets the sink and provides a talkback.
+  // the next step is for the sink to "start" the stream via this talkback.
+  //
   greet(talkback: Talkback)
+
+  //
+  // 4️⃣ the source can send data to the sink after the stream has been
+  // started by the sink in step (3).
+  //
   receive(data: T)
+
+  //
+  // 5️⃣ the source might signal the end of the stream, and can
+  // even provide a reason (for example, an error has occured).
+  //
   end(reason?: unknown)
+}
+```
+The `Talkback` passed to the sink (via `.greet()`) provides a method for the sink to _talk back_ to the source. It can be used to start or stop the stream of data or to request more data. Similar to sinks and sources, it can be any object implementing this interface:
+```ts
+interface Talkback {
+  //
+  // 3️⃣ after being greeted with a talkback, the sink starts
+  // the stream using the talkback. the source may now send data,
+  // the sink may now also request more data.
+  //
+  start()
+
+  //
+  // 4️⃣ the sink can request (pull) more data from the source
+  // after it has started the stream in step (3).
+  //
+  request()
+
+  //
+  // 5️⃣ the sink can ask the source to stop sending more data.
+  // it can also provide a reason for this (i.e. error).
+  // the sink can "restart" the stream by calling `.start()` again.
+  //
+  stop(reason?: unknown)
 }
 ```
