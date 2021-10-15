@@ -58,3 +58,56 @@ export const multiply = transform((src, n) => map(src, t => t * n))
 > pipe(src, multiply(2))  // --> curried version
 > multiply(2)(src)        // --> curried version
 > ```
+
+<br>
+
+## Example: Buffering
+
+For a more involved example, let's create a `buffer()` transform. It will simply collects incoming values until they reach
+a given count, and then emits the buffered collection:
+
+```ts
+import { transform, source, sink } from 'streamlets'
+
+export const buffer = transform((src, n) => {
+  return source(snk => {
+
+    // the source might or might not be shared
+    // between different sinks. to be safe, we should
+    // create a separate buffer per sink.
+    const buffer = []
+
+    src.connect(sink({
+      receive: t => {
+        
+        // push values into the buffer
+        buffer.push(t)
+
+        // if the buffer is filled up, then
+        // emit it and clean it up.
+        if (buffer.length >= n) {
+
+          // emitting the buffer might result in data
+          // being pulled from the stream synchronously,
+          // which will result in more values being added
+          // to the buffer right before its cleaned up.
+          //
+          // to avoid data loss in these situations, we must
+          // copy the buffer first, clean it up, and emit the
+          // copy, which won't be affected by synchronous pulls.
+          const copy = buffer.slice(0)
+          buffer.length = 0
+          snk.receive(copy)
+        }
+      }
+    }, snk))
+  })
+})
+```
+<div align="right">
+
+[![Try in Sandbox](https://raw.githubusercontent.com/loreanvictor/streamlet/main/misc/wiki-playground-btn.svg)](https://codesandbox.io/s/streamlets-buffer-4irxi?file=/src/buffer.js)
+
+</div>
+
+<br><br>
