@@ -171,8 +171,8 @@ Instead of _waiting_ a specific number of milliseconds, we can also _wait_ for t
 To enable that kind of flexibility for our `bufferTime()` transform, we can simply use the [`wait()`](./wait) utility of `streamlets` package itself:
 
 ```ts
+// buffer-time.js
 import { source, sink, transform, wait, resolveWait } from 'streamlets'
-
 
 export const bufferTime = transform((src, time) => {
   return source(snk => {
@@ -204,6 +204,23 @@ export const bufferTime = transform((src, time) => {
   })
 })
 ```
+
+<details><summary>Usage Code</summary>
+
+```ts
+import { pipe, interval, tap, observe } from 'streamlets'
+import { bufferTime } from './buffer-time.js'
+
+pipe(
+  interval(250),
+  // increase the buffering time linearly
+  bufferTime(x => interval(x * 250)),
+  tap(console.log),
+  observe
+)
+```
+
+</details>
 
 <div align="right">
 
