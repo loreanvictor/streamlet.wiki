@@ -50,9 +50,9 @@ pipe(
 
 <br>
 
-> 💡 We could have written `multiply()` in a much simpler manner as well:
-> ```ts
-> import { transform, map } from 'streamlets'
->
-> export const multiply = transform((src, n) => map(src, t => t * n))
-> ```
+👉 We could have written `multiply()` in a much simpler manner as well:
+```ts
+import { transform, map } from 'streamlets'
+
+export const multiply = transform((src, n) => map(src, t => t * n))
+```
