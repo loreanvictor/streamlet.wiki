@@ -276,3 +276,13 @@ pipe(
 </div>
 
 <br><br>
+
+<div align="center">
+
+---
+
+[📖 READ NEXT: Custom Transforms](https://github.com/loreanvictor/streamlet/wiki/custom-transforms)
+
+---
+
+</div>
