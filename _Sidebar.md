@@ -12,6 +12,7 @@
 - [Higher-Order Streams](./higher-order-streams)
 - [Shared Sources & Subjects](./shared-sources-&-subjects)
 - [Custom Sources & Sinks](./custom-sources-&-sinks)
+- [Custom Transforms](./custom-transforms)
 
 ### API
 
