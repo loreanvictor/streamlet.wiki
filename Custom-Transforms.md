@@ -132,4 +132,83 @@ pipe(
 
 </div>
 
+> 💡 The notation `sink({ ... }, snk)` used in previous two examples means the created sink will simply extend the behavior of `snk`.
+
+<br>
+
+We can similarly create a buffer transform that will buffer values based on passage of time, e.g. it will buffer values for one second and then flush the buffer, emitting it downstream:
+
+```ts
+export const bufferTime = transform((src, time) => {
+  return source(snk => {
+    const buffer = []
+    let timeout
+
+    src.connect(sink({
+      receive: t => {
+        buffer.push(t)
+
+        // instead of counting buffer length, set a timer
+        // to flush the buffer.
+        if (!timeout) {
+          timeout = setTimeout(() => {
+            timeout = undefined
+            const copy = buffer.slice(0)
+            buffer.length = 0
+            snk.receive(copy)
+          }, time)
+        }
+      }
+    }, snk))
+  })
+})
+```
+
+<br>
+
+Instead of _waiting_ a specific number of milliseconds, we can also _wait_ for the next emission from a given stream, or resolution of a `Promise`. We can even change the amount we _wait_ based on the value that triggers the _wait_. This is how transforms such as [`debounce()`](./debounce) and [`throttle()`](./throttle) operate: they support not only milliseconds (simply a number), but also promises, streams, and functions that return a number, promise or stream based on given value.
+
+To enable that kind of flexibility for our `bufferTime()` transform, we can simply use the [`wait()`](./wait) utility of `streamlets` package itself:
+
+```ts
+import { source, sink, transform, wait, resolveWait } from 'streamlets'
+
+
+export const bufferTime = transform((src, time) => {
+  return source(snk => {
+    const buffer = []
+    let waiting
+
+    src.connect(sink({
+      receive: t => {
+        buffer.push(t)
+
+        if (!waiting) {
+
+          // instead of `setTimeout()`, we use `wait()`.
+          waiting = wait(
+            () => {
+              waiting = undefined
+              const copy = buffer.slice(0)
+              buffer.length = 0
+              snk.receive(copy)
+            },
+
+            // this determines the "amount" we need to wait
+            // based on triggering value `t`.
+            resolveWait(time, t)
+          )
+        }
+      }
+    }, snk))
+  })
+})
+```
+
+<div align="right">
+
+[![Try in Sandbox](https://raw.githubusercontent.com/loreanvictor/streamlet/main/misc/wiki-playground-btn.svg)](https://codesandbox.io/s/streamlets-buffer-4irxi?file=/src/buffer-time.js)
+
+</div>
+
 <br><br>
