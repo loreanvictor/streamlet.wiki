@@ -39,7 +39,9 @@ pipe(
 [![Try in Sandbox](https://raw.githubusercontent.com/loreanvictor/streamlet/main/misc/wiki-playground-btn.svg)](https://codesandbox.io/s/streamlets-multiply-2ldcz?file=/src/multiply.js)
 
 </div>
+
 👉 We could have written `multiply()` in a much simpler manner as well:
+
 ```ts
 import { transform, map } from 'streamlets'
 
@@ -47,6 +49,7 @@ export const multiply = transform((src, n) => map(src, t => t * n))
 ```
 
 <br>
+
 
 > 💡 [`transform()`](./transform) basically auto-curries your transform function, so that it can be used both in pipelines and
 > as a simple function. In the above example, we can use `multiply()` in multiple ways:
