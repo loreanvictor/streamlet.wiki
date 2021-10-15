@@ -67,6 +67,7 @@ For a more involved example, let's create a `buffer()` transform. It will simply
 a given count, and then emits the buffered collection:
 
 ```ts
+// buffer.js
 import { transform, source, sink } from 'streamlets'
 
 export const buffer = transform((src, n) => {
@@ -104,6 +105,27 @@ export const buffer = transform((src, n) => {
   })
 })
 ```
+
+<details><summary>Usage Code</summary>
+
+```ts
+import { pipe, interval, tap, observe } from 'streamlets'
+import { buffer } from './buffer.js'
+
+pipe(
+  interval(250),
+  buffer(10),
+  tap(console.log),
+  observe
+)
+
+// > [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+// > [10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+// ...
+```
+
+</details>
+
 <div align="right">
 
 [![Try in Sandbox](https://raw.githubusercontent.com/loreanvictor/streamlet/main/misc/wiki-playground-btn.svg)](https://codesandbox.io/s/streamlets-buffer-4irxi?file=/src/buffer.js)
