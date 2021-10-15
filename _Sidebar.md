@@ -69,6 +69,7 @@
   - [source](./source)
   - [sink](./sink)
   - [talkback](./talkback)
+  - [transform](./transform)
   - [wait](./wait)
   - [Multiplexer](./multiplexer)
 
