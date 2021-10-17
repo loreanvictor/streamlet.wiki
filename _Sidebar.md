@@ -76,4 +76,11 @@
 
   </details>
 
+
+### Misc
+
+- [Protocol](https://github.com/loreanvictor/streamlet/blob/main/docs/protocol.md)
+- [Performance](https://github.com/loreanvictor/streamlet/blob/main/docs/performance.md)
+- [Memory Usage](https://github.com/loreanvictor/streamlet/blob/main/docs/memory.md)
+
 <br>
