@@ -281,7 +281,7 @@ pipe(
 
 ---
 
-[📖 READ NEXT: Custom Transforms](https://github.com/loreanvictor/streamlet/wiki/custom-transforms)
+[📖 READ NEXT: Custom Transforms](./custom-transforms)
 
 ---
 
