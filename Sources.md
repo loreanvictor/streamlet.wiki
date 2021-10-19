@@ -70,6 +70,11 @@ concat(
   map(interval(1000), x => x + 7)
 )
 ```
+```
+           a:  ---1--2--3--|->
+           b:  ---x--y--z--|->
+concat(a, b):  ---1--2--3-----x--y--z--|->
+```
 <br>
 
 ### [`merge()`](./merge)
@@ -81,7 +86,11 @@ merge(
   event(btn, 'click')
 )
 ```
-
+```
+          a:  ---1---2--3--|->
+          b:  -x---y------z---|->
+merge(a, b):  -x-1-y-2--3-z---|->
+```
 <br>
 
 ### [`combine()`](./combine)
@@ -97,7 +106,11 @@ combine(
   )
 )
 ```
-
+```
+            a:  ---1 ----2 -----3 --|->
+            b:  -x ---y -----z ----w --t -|->
+combine(a, b):  ---1x-1y-2y--2z-3z-3w--3t-|->
+```
 <br>
 
 ### [`expr()`](./expr)
@@ -108,6 +121,11 @@ const b = interval(500)
 
 // when either a or b emit, emits the sum of their latest values.
 expr($ => $(a) + $(b))
+```
+```
+                     a:  ---1----2---3----2--|->
+                     b:  -2----0---3----6--------2--|->
+expr($ => $(a) + $(b)):  ---3--1-2-5-6--9-8------4--|->
 ```
 
 <br><br>
