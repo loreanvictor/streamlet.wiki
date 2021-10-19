@@ -80,7 +80,7 @@ In such an environment, you will also need all of [these polyfills](#environment
 
 ---
 
-[📖 READ NEXT: Getting Started](https://github.com/loreanvictor/streamlet/wiki/getting-started)
+[📖 READ NEXT: Getting Started](./getting-started)
 
 ---
 
