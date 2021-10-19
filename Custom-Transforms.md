@@ -234,7 +234,7 @@ pipe(
 
 ---
 
-[📖 READ NEXT: Sources](./flow-control)
+[📖 READ NEXT: Sources](./sources)
 
 ---
 
