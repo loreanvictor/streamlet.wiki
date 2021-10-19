@@ -168,7 +168,7 @@ pipe(
 
 ---
 
-[📖 READ NEXT: Flow Control](https://github.com/loreanvictor/streamlet/wiki/flow-control)
+[📖 READ NEXT: Flow Control](./flow-control)
 
 ---
 
