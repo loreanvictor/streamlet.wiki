@@ -129,3 +129,15 @@ expr($ => $(a) + $(b)):  -----3---1--2--5--6---9--|
 ```
 
 <br><br>
+
+<div align="center">
+
+---
+
+[📖 READ NEXT: Sinks](https://github.com/loreanvictor/streamlet/wiki/sinks)
+
+---
+
+</div>
+
+<br><br>
