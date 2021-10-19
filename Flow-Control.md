@@ -183,7 +183,7 @@ pipe(
 
 ---
 
-[📖 READ NEXT: Higher-Order Streams](https://github.com/loreanvictor/streamlet/wiki/higher-order-streams)
+[📖 READ NEXT: Higher-Order Streams](./higher-order-streams)
 
 ---
 
