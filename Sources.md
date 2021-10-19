@@ -134,7 +134,7 @@ expr($ => $(a) + $(b)):  -----3---1--2--5--6---9--|
 
 ---
 
-[📖 READ NEXT: Sinks](https://github.com/loreanvictor/streamlet/wiki/sinks)
+[📖 READ NEXT: Sinks](./sinks)
 
 ---
 
