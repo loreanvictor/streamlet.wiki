@@ -204,7 +204,7 @@ console.log(subject.last)
 
 ---
 
-[📖 READ NEXT: Custom Sources & Sinks](https://github.com/loreanvictor/streamlet/wiki/custom-sources-&-sinks)
+[📖 READ NEXT: Custom Sources & Sinks](./custom-sources-&-sinks)
 
 ---
 
