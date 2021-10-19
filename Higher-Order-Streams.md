@@ -139,7 +139,7 @@ pipe(
 
 ---
 
-[📖 READ NEXT: Shared Sources & Subjects](https://github.com/loreanvictor/streamlet/wiki/shared-sources-&-subjects)
+[📖 READ NEXT: Shared Sources & Subjects](./shared-sources-&-subjects)
 
 ---
 
