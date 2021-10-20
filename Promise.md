@@ -1,3 +1,9 @@
+```ts
+promise<T>(p: PromiseLike<T>): Source<T>
+```
+
+<br>
+
 Emits the value of a given `Promise` (or any `PromiseLike`), when it resolves. If it rejects, will end the stream with an error.
 
 ```ts
