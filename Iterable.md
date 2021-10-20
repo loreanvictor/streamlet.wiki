@@ -1,3 +1,10 @@
+```ts
+iterable(iter: Iterable<any> | Iterator<any>)
+```
+
+
+<br>
+
 Emits values from given iterable (arrays, generators, etc.), when requested.
 
 ```ts
