@@ -75,6 +75,9 @@ pipe(
 
 </div>
 
+> 💡 Pausing and resuming intervals is NOT precise: if you pause an interval of 1s at 2.5s, after resuming it
+> it will start again at 2s mark.
+
 <br><br>
 
 <div align="center">
