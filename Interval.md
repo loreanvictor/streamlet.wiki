@@ -1,3 +1,9 @@
+```ts
+interval(period: number)
+```
+
+<br>
+
 Emits increasing values at given intervals.
 
 ```ts
