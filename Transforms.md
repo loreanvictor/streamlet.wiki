@@ -159,6 +159,9 @@ pipe(
   observe
 )
 ```
+```
+retry(src, 3) // 👉 reconnect only 3 times on failure
+```
 <br>
 
 ### [`debounce()`](./debounce)
@@ -166,7 +169,14 @@ Only allows emissions which are not followed by another emission in specified ti
 ```ts
 pipe(
   event(input, 'input'),
-  debounce(200),  // --> wait until user finishes typing (200ms after last input)
+  debounce(200),  // 👉 wait until user finishes typing (200ms after last input)
+  // ...
+)
+```
+```
+pipe(
+  src,
+  debounce(x => interval(x * 100)),  // 👉 dynamic timespan
   // ...
 )
 ```
@@ -181,7 +191,14 @@ Blocks the stream after emitting a value for given time span.
 ```ts
 pipe(
   event(btn, 'click'),
-  throttle(1000),  // --> pick up a click event at most once per second
+  throttle(1000),  // 👉 pick up a click event at most once per second
+  // ...
+)
+```
+```ts
+pipe(
+  src,
+  throttle(x => interval(x * 100)), // 👉 dynamic timespan
   // ...
 )
 ```
@@ -203,5 +220,40 @@ pipe(
 )
 ```
 <br>
+
+### [`connectRate()`](./connect-rate)
+Limits the rate at which sinks can connect to the source.
+```ts
+// retries the endpoint every 1 second when it is down.
+pipe(
+  fetch('https://my.api/endpoint'),
+  pullrate(3000),    // 👉 polls the endpoint every 3 seconds
+  connectRate(1000), // 👉 reconnects every 1 second on failure
+  // ...
+  iterate
+)
+```
+<br>
+
+### [`stream()`](./stream)
+Pulls values on a _pullable_ source (on init and after every emission), and pushes them downstream.
+```ts
+pipe(src, stream)
+```
+```
+stream(src)
+```
+> 💡Turns a _pullable_ source to a _listenable_ source.
+<br>
+
+### [`pullBuffer()`](./pull-buffer)
+Buffers values that are pushed by the source, and emits them on request (pull).
+```ts
+pipe(src, pullBuffer)
+```
+```ts
+pipe(src, pullBuffer(3)) // 👉 buffer only last 3 values
+```
+> 💡Turns a _listenable_ source to a _pullable_ source.
 
 <br><br>
