@@ -96,3 +96,15 @@ wait(() => console.log('HALO'), source)
 ```
 
 <br><br>
+
+<div align="center">
+
+---
+
+[📖 READ NEXT: Protocl](https://github.com/loreanvictor/streamlet/blob/main/docs/protocol.md)
+
+---
+
+</div>
+
+<br><br>
