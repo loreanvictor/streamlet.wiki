@@ -45,7 +45,7 @@ pipe(
 
 ---
 
-[📖 READ NEXT: How to Install](./how-to-install)
+[📖 READ NEXT: Sources](./sources)
 
 ---
 
