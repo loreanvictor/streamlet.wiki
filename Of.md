@@ -1,3 +1,9 @@
+```ts
+of(...values: any[])
+```
+
+<br>
+
 Emits given values synchronously, until the sink stops the stream or the values exhaust.
 Will end the stream when the list of provided values exhausts.
 
