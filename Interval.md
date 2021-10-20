@@ -1,5 +1,5 @@
 ```ts
-interval(period: number)
+interval(period: number): Source<number>
 ```
 
 <br>
