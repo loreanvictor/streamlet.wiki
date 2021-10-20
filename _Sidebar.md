@@ -58,6 +58,7 @@
   - [retry](./retry)
   - [debounce](./debounce)
   - [throttle](./throttle)
+  - [pullrate](./pullrate)
   - [connectRate](./connect-rate)
   - [stream](./stream)
   - [pullBuffer](./pull-buffer)
