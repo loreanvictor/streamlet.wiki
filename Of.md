@@ -47,7 +47,7 @@ export const pauser = () => {
 
 ```ts
 import { of, pipe, connect, tap } from 'streamlets'
-import { pauser } from './pauser'
+import { pauser } from './pauser.js'
 
 pipe(
   of(1, 2, 3, 4),
@@ -64,7 +64,7 @@ pipe(
 
 <div align="right">
 
-[![Try in Sandbox](https://raw.githubusercontent.com/loreanvictor/streamlet/main/misc/wiki-playground-btn.svg)](https://codesandbox.io/s/streamlets-of-1jekl?file=/src/index)
+[![Try in Sandbox](https://raw.githubusercontent.com/loreanvictor/streamlet/main/misc/wiki-playground-btn.svg)](https://codesandbox.io/s/streamlets-of-1jekl?file=/src/index.js)
 
 </div>
 
