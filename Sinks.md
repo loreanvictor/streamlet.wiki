@@ -79,3 +79,15 @@ pipe(
 ```
 
 <br><br>
+
+<div align="center">
+
+---
+
+[📖 READ NEXT: Transforms](./transforms)
+
+---
+
+</div>
+
+<br><br>
