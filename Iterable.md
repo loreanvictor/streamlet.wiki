@@ -30,6 +30,32 @@ obs.request()
 obs.request()
 // > 2
 ```
+With a generator:
+```ts
+import { iterable, pipe, tap, iterate } from 'streamlets'
+
+function* gen() {
+  yield 1
+  yield 2
+  yield 3
+}
+
+pipe(
+  iterable(gen()),
+  tap(console.log),
+  iterate
+)
+
+// > 1
+// > 2
+// > 3
+```
+
+<div align="right">
+
+[![Try in Sandbox](https://raw.githubusercontent.com/loreanvictor/streamlet/main/misc/wiki-playground-btn.svg)](https://codesandbox.io/s/streamlets-iterable-wrjnh?file=/src/index.js)
+
+</div>
 
 <br><br>
 
