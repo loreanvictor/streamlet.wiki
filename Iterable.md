@@ -1,5 +1,5 @@
 ```ts
-iterable(iter: Iterable<any> | Iterator<any>)
+iterable<T>(iter: Iterable<T> | Iterator<T>): Source<T>
 ```
 
 
