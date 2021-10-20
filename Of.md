@@ -1,5 +1,5 @@
 ```ts
-of(...values: any[])
+of<T>(...values: T[]): Source<T>
 ```
 
 <br>
