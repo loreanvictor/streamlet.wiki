@@ -1,3 +1,9 @@
+```ts
+event(node: EventTarget, name: string, options?: boolean | AddEventListenerOptions)
+```
+
+<br>
+
 Listens to specified DOM events on given HTML element, and emits them.
 
 
