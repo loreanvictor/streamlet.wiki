@@ -159,7 +159,7 @@ pipe(
   observe
 )
 ```
-```
+```ts
 retry(src, 3) // 👉 reconnect only 3 times on failure
 ```
 <br>
