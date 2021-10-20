@@ -257,3 +257,15 @@ pipe(src, pullBuffer(3)) // 👉 buffer only last 3 values
 > 💡Turns a _listenable_ source to a _pullable_ source.
 
 <br><br>
+
+<div align="center">
+
+---
+
+[📖 READ NEXT: Utilities](./utilities)
+
+---
+
+</div>
+
+<br><br>
