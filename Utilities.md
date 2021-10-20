@@ -101,7 +101,7 @@ wait(() => console.log('HALO'), source)
 
 ---
 
-[📖 READ NEXT: Protocl](https://github.com/loreanvictor/streamlet/blob/main/docs/protocol.md)
+[📖 READ NEXT: Protocol](https://github.com/loreanvictor/streamlet/blob/main/docs/protocol.md)
 
 ---
 
