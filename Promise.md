@@ -1,5 +1,5 @@
 ```ts
-promise<T>(p: PromiseLike<T>): Source<T>
+function promise<T>(p: PromiseLike<T>): Source<T>
 ```
 
 <br>
