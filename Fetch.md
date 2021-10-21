@@ -1,5 +1,5 @@
 ```
-fetch(url: string | Request, options?: RequestInit): Source<Response>
+function fetch(url: string | Request, options?: RequestInit): Source<Response>
 ```
 
 <br>
