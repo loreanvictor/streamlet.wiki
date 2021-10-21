@@ -1,5 +1,5 @@
 ```ts
-event(node: EventTarget, name: string, options?: boolean | AddEventListenerOptions): Source<Event>
+function event(node: EventTarget, name: string, options?: boolean | AddEventListenerOptions): Source<Event>
 ```
 
 <br>
