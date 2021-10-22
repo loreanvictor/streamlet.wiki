@@ -31,6 +31,40 @@ pipe(
 ```
 <br>
 
+### [`first()`](./first)
+Returns a promise that resolves with the first value the source emits (from now).
+```ts
+await first(src)
+```
+<br>
+
+### [`last()`](./last)
+Returns a promise that resolves with the last value the source emits (before ending the stream).
+```ts
+await last(src)
+```
+<br>
+
+### [`nth()`](./nth)
+Returns a promise that resolves with the nth value the source emits (from now).
+```ts
+await nth(src, 2)
+```
+```ts
+await pipe(src, nth(2))
+```
+<br>
+
+### [`next()`](./next)
+Returns an [async iterator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Symbol/asyncIterator) for
+looping over emissions of the source using [`for await`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for-await...of).
+```ts
+for await (const i of next(src)) {
+  // ...
+}
+```
+<br>
+
 ### [`source()`](./source)
 Creates a custom source using the given greeting function.
 ```ts
