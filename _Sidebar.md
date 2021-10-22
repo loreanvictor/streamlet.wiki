@@ -70,6 +70,9 @@
 
   - [pipe](./pipe)
   - [connect](./connect)
+  - [first](./first)
+  - [last](./last)
+  - [next](./next)
   - [source](./source)
   - [sink](./sink)
   - [talkback](./talkback)
