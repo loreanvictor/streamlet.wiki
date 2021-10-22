@@ -72,6 +72,7 @@
   - [connect](./connect)
   - [first](./first)
   - [last](./last)
+  - [nth](./nth)
   - [next](./next)
   - [source](./source)
   - [sink](./sink)
