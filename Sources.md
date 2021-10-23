@@ -1,3 +1,11 @@
+```ts
+interface Source<T> {
+  connect(sink: Sink<T>)
+}
+```
+
+<br>
+
 Sources are producers of data and events. Sources can be _listenable_, which means they would push values on their own, _pullable_, which means they wait for sinks to request data before pushing, or a mixture of both. Here is a quick overview of source factories in `streamlets` package:
 
 <br>
