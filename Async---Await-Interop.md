@@ -143,17 +143,17 @@ lossy()
 
 </div>
 
-You can use [`pullBuffer()`](./pull-buffer) transform to ensure no values are lost:
+You can use [`buffer()`](./buffer) transform to ensure no values are lost:
 ```ts
-import { interval, pullBuffer, pipe, next } from 'streamlets'
+import { interval, buffer, pipe, next } from 'streamlets'
 
 // here we buffer all values coming from the source,
 // waiting for the loop body to pull on them at its own pace.
 //
-const notLossy = async () => {
+const lossless = async () => {
   const buffered = pipe(
     interval(500),
-    pullBuffer,
+    buffer,
     next
   )
 
@@ -162,7 +162,7 @@ const notLossy = async () => {
   }
 }
 
-notLossy()
+lossless()
 
 // > 0
 // > 1
@@ -180,6 +180,51 @@ notLossy()
 >
 > When your source is producing values faster than your loop body is consuming them,
 > buffering the values will most probably result in an every growing buffer kept in memory.
+
+<br>
+
+You can alternatively use [`backpress()`](./backpress) to apply back pressure to the source by pausing
+it when it produces data faster than what the loop body can consume:
+```ts
+import { interval, buffer, pipe, next } from 'streamlets'
+
+// here we apply back pressure on source,
+// pausing it whenever it sends values before
+// the loop body has consumed previous ones.
+//
+const backpressed = async () => {
+  const pressed = pipe(
+    interval(500),
+    backpress,
+    next
+  )
+
+  for await (const i of buffered) {
+    await slowLog(i)
+  }
+}
+
+backpressed()
+
+
+// data is lossless, but the delay between
+// values is a bit more irregular.
+
+// > 0
+// > 1
+// > 2
+// > 3
+// ...
+```
+<div align="right">
+
+[![Try in Sandbox](https://raw.githubusercontent.com/loreanvictor/streamlet/main/misc/wiki-playground-btn.svg)](https://codesandbox.io/s/streamlets-lossy-next-k48cs?file=/src/index.js)
+
+</div>
+
+> 👉 [`backpress()`](./backpress) would still be lossy if the source was shared, since pausing it would simply mean
+> skipping values emitted in the meanwhile.
+
 
 <br><br>
 
