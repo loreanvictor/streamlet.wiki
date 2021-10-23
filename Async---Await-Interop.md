@@ -232,7 +232,7 @@ backpressed()
 
 ---
 
-[📖 READ NEXT: Custom Sources & Sinks](./custom-sources-&-sinks)
+[📖 READ NEXT: Handling Backpressure](./handling-backpressure)
 
 ---
 
