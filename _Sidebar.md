@@ -12,6 +12,7 @@
 - [Higher-Order Streams](./higher-order-streams)
 - [Shared Sources & Subjects](./shared-sources-&-subjects)
 - [Async/Await Interop](./async---await-interop)
+- [Handling Backpressure](./handling-backpressure)
 - [Custom Sources & Sinks](./custom-sources-&-sinks)
 - [Custom Transforms](./custom-transforms)
 
