@@ -1,3 +1,13 @@
+```ts
+interface Sink<T> {
+  greet(talkback: Talkback)
+  receive(value: T)
+  end(reason?: unknown)
+}
+```
+
+<br>
+
 Sinks are consumers of data and events. Some sinks might wait for the source to push data (which means they best suite _listenable_ sources), while others might pull data at every turn (which means they best suite _pullable_ sources). Here is a quick overview of sink factories and sinkage transforms in `streamlets` package:
 
 <br>
