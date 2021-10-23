@@ -62,7 +62,9 @@
   - [pullrate](./pullrate)
   - [connectRate](./connect-rate)
   - [stream](./stream)
-  - [pullBuffer](./pull-buffer)
+  - [buffer](./pull-buffer)
+  - [backpress](./backpress)
+  - [pullAfter](./pull-after)
 
   </details>
 
