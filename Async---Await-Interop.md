@@ -199,7 +199,7 @@ const backpressed = async () => {
     next
   )
 
-  for await (const i of buffered) {
+  for await (const i of pressed) {
     await slowLog(i)
   }
 }
