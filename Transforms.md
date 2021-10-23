@@ -246,15 +246,37 @@ stream(src)
 > 💡Turns a _pullable_ source to a _listenable_ source.
 <br>
 
-### [`pullBuffer()`](./pull-buffer)
+### [`buffer()`](./buffer)
 Buffers values that are pushed by the source, and emits them on request (pull).
 ```ts
-pipe(src, pullBuffer)
+pipe(src, buffer)
 ```
 ```ts
-pipe(src, pullBuffer(3)) // 👉 buffer only last 3 values
+pipe(src, buffer(3)) // 👉 buffer only last 3 values
 ```
 > 💡Turns a _listenable_ source to a _pullable_ source.
+
+<br>
+
+### [`backpress()`](./backpress)
+Stops the source if it pushes values without the sink having requested any.
+```ts
+backpress(src)
+```
+> 💡Helps managing backpressure.
+
+<br>
+
+### [`pullAfter()`](./pull-after)
+Pulls more data from the source after given task is done.
+```ts
+pipe(
+  iterableSource,
+  pullAfter(async data => { ... }),
+  // ...
+  observe
+)
+```
 
 <br><br>
 
