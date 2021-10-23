@@ -61,43 +61,43 @@ export const multiply = transform((src, n) => map(src, t => t * n))
 
 <br>
 
-## Example: Buffering
+## Example: Collecting
 
-For a more involved example, let's create a `buffer()` transform. It will simply collects incoming values until they reach
-a given count, and then emits the buffered collection:
+For a more involved example, let's create a `collect()` transform. It will simply collect incoming values until they reach
+a given count, and then emits the collection:
 
 ```ts
-// buffer.js
+// collect.js
 import { transform, source, sink } from 'streamlets'
 
-export const buffer = transform((src, n) => {
+export const collect = transform((src, n) => {
   return source(snk => {
 
     // the source might or might not be shared
     // between different sinks. to be safe, we should
-    // create a separate buffer per sink.
-    const buffer = []
+    // create a separate collection per sink.
+    const collection = []
 
     src.connect(sink({
       receive: t => {
         
-        // push values into the buffer
-        buffer.push(t)
+        // push values into the collection
+        collection.push(t)
 
-        // if the buffer is filled up, then
+        // if the collection is filled up, then
         // emit it and clean it up.
-        if (buffer.length >= n) {
+        if (collection.length >= n) {
 
-          // emitting the buffer might result in data
+          // emitting the collection might result in data
           // being pulled from the stream synchronously,
           // which will result in more values being added
-          // to the buffer right before its cleaned up.
+          // to the collection right before its cleaned up.
           //
           // to avoid data loss in these situations, we must
-          // copy the buffer first, clean it up, and emit the
+          // copy the collection first, clean it up, and emit the
           // copy, which won't be affected by synchronous pulls.
-          const copy = buffer.slice(0)
-          buffer.length = 0
+          const copy = collection.slice(0)
+          collection.length = 0
           snk.receive(copy)
         }
       }
@@ -110,11 +110,11 @@ export const buffer = transform((src, n) => {
 
 ```ts
 import { pipe, interval, tap, observe } from 'streamlets'
-import { buffer } from './buffer.js'
+import { collect } from './collect.js'
 
 pipe(
   interval(250),
-  buffer(10),
+  collect(10),
   tap(console.log),
   observe
 )
@@ -128,7 +128,7 @@ pipe(
 
 <div align="right">
 
-[![Try in Sandbox](https://raw.githubusercontent.com/loreanvictor/streamlet/main/misc/wiki-playground-btn.svg)](https://codesandbox.io/s/streamlets-buffer-4irxi?file=/src/buffer.js)
+[![Try in Sandbox](https://raw.githubusercontent.com/loreanvictor/streamlet/main/misc/wiki-playground-btn.svg)](https://codesandbox.io/s/streamlets-collect-4irxi?file=/src/collect.js)
 
 </div>
 
@@ -136,25 +136,26 @@ pipe(
 
 <br>
 
-We can similarly create a buffer transform that will buffer values based on passage of time, e.g. it will buffer values for one second and then flush the buffer, emitting it downstream:
+We can similarly create a collect transform that will collect values until certain time is elapsed:
 
 ```ts
-export const bufferTime = transform((src, time) => {
+// collect-time.js
+export const collectTime = transform((src, time) => {
   return source(snk => {
-    const buffer = []
+    const collection = []
     let timeout
 
     src.connect(sink({
       receive: t => {
-        buffer.push(t)
+        collection.push(t)
 
-        // instead of counting buffer length, set a timer
-        // to flush the buffer.
+        // instead of counting collection length, set a timer
+        // to emit the collection.
         if (!timeout) {
           timeout = setTimeout(() => {
             timeout = undefined
-            const copy = buffer.slice(0)
-            buffer.length = 0
+            const copy = collection.slice(0)
+            collection.length = 0
             snk.receive(copy)
           }, time)
         }
@@ -168,20 +169,20 @@ export const bufferTime = transform((src, time) => {
 
 Instead of _waiting_ a specific number of milliseconds, we can also _wait_ for the next emission from a given stream, or resolution of a `Promise`. We can even change the amount we _wait_ based on the value that triggers the _wait_. This is how transforms such as [`debounce()`](./debounce) and [`throttle()`](./throttle) operate: they support not only milliseconds (simply a number), but also promises, streams, and functions that return a number, promise or stream based on given value.
 
-To enable that kind of flexibility for our `bufferTime()` transform, we can simply use the [`wait()`](./wait) utility of `streamlets` package itself:
+To enable that kind of flexibility for our `collectTime()` transform, we can simply use the [`wait()`](./wait) utility of `streamlets` package itself:
 
 ```ts
-// buffer-time.js
+// collect-time.js
 import { source, sink, transform, wait, resolveWait } from 'streamlets'
 
-export const bufferTime = transform((src, time) => {
+export const collectTime = transform((src, time) => {
   return source(snk => {
-    const buffer = []
+    const collection = []
     let waiting
 
     src.connect(sink({
       receive: t => {
-        buffer.push(t)
+        collection.push(t)
 
         if (!waiting) {
 
@@ -189,8 +190,8 @@ export const bufferTime = transform((src, time) => {
           waiting = wait(
             () => {
               waiting = undefined
-              const copy = buffer.slice(0)
-              buffer.length = 0
+              const copy = collection.slice(0)
+              collection.length = 0
               snk.receive(copy)
             },
 
@@ -209,12 +210,12 @@ export const bufferTime = transform((src, time) => {
 
 ```ts
 import { pipe, interval, tap, observe } from 'streamlets'
-import { bufferTime } from './buffer-time.js'
+import { collectTime } from './collect-time.js'
 
 pipe(
   interval(250),
-  // increase the buffering time linearly
-  bufferTime(x => interval(x * 250)),
+  // increase the time we collect stuff linearly
+  collectTime(x => interval(x * 250)),
   tap(console.log),
   observe
 )
@@ -224,7 +225,7 @@ pipe(
 
 <div align="right">
 
-[![Try in Sandbox](https://raw.githubusercontent.com/loreanvictor/streamlet/main/misc/wiki-playground-btn.svg)](https://codesandbox.io/s/streamlets-buffer-4irxi?file=/src/buffer-time.js)
+[![Try in Sandbox](https://raw.githubusercontent.com/loreanvictor/streamlet/main/misc/wiki-playground-btn.svg)](https://codesandbox.io/s/streamlets-collect-4irxi?file=/src/collect-time.js)
 
 </div>
 
