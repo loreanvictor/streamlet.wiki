@@ -179,7 +179,7 @@ lossless()
 > ⚠️⚠️ **WARNING** ⚠️⚠️
 >
 > When your source is producing values faster than your loop body is consuming them,
-> buffering the values will most probably result in an every growing buffer kept in memory.
+> buffering the values will most probably result in an ever growing buffer kept in memory.
 
 <br>
 
