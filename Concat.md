@@ -56,6 +56,15 @@ pipe(
 
 </div>
 
+> 💡 If one of the sources ends due to an error, the whole stream will be closed.
+
+<br>
+
+👉 See also
+
+- [`append()`](./append)
+- [`prepend()`](./prepend)
+
 <br><br>
 
 <div align="center">
