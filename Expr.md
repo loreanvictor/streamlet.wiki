@@ -1,0 +1,150 @@
+```ts
+function expr<R>(fn: ($: TrackFunc, _: TrackFunc) => R): Source<R>
+
+type TrackFunc = <T>(source: Source<T>) => T
+```
+```
+                     a:  -----1------2-----3-|
+                     b:  -2-------0-----3------6--|
+expr($ => $(a) + $(b)):  -----3---1--2--5--6---9--|
+```
+
+<br>
+
+Creates an expression of other sources. The expression is first computed when all (actively tracked) sources have
+emitted at least once, and then is re-calculated whenever any of them emits a new value. For example, in the following code,
+the div will display the sum of the values of the inputs, when both inputs have a value:
+
+<details><summary>HTML Code</summary>
+
+```html
+<input type="number" id="a" />
+<input type="number" id="b" />
+<div></div>
+```
+
+</details>
+
+```ts
+import { pipe, event, expr, observe, tap, map } from 'streamlets'
+
+const $a = document.querySelector('#a')
+const $b = document.querySelector('#b')
+const $div = document.querySelector('div')
+
+const a = map(event($a, 'input'), () => parseInt($a.value))
+const b = map(event($b, 'input'), () => parseInt($b.value))
+
+pipe(
+  expr($ => $(a) + $(b)),
+  tap(x => $div.textContent = x),
+  observe
+)
+```
+
+<div align="right">
+
+[![Try in Sandbox](https://raw.githubusercontent.com/loreanvictor/streamlet/main/misc/wiki-playground-btn.svg)](https://codesandbox.io/s/streamlets-expr-41g9o?file=/script.js)
+
+</div>
+
+Expressions can also be conditionals (or any function really):
+
+```ts
+import { pipe, interval, event, expr, observe, tap, map } from 'streamlets'
+
+const $a = document.querySelector('#a')
+const $b = document.querySelector('#b')
+const $div = document.querySelector('div')
+
+const a = map(event($a, 'input'), () => parseInt($a.value))
+const b = map(event($b, 'input'), () => parseInt($b.value))
+const timer = interval(1000)
+
+pipe(
+  expr($ => {
+
+    // alternate every second between displaying
+    // the sum or the difference between the two
+    // input values.
+    //
+    if ($(timer) % 2 === 0) {
+      return $(a) + $(b)
+    } else {
+      return $(a) - $(b)
+    }
+  }),
+  tap(x => $div.textContent = x),
+  observe
+)
+```
+
+<div align="right">
+
+[![Try in Sandbox](https://raw.githubusercontent.com/loreanvictor/streamlet/main/misc/wiki-playground-btn.svg)](https://codesandbox.io/s/streamlets-expr-conditional-gq3jp?file=/script.js)
+
+</div>
+
+> 💡 A source will only be connected to when it is accessed in at least one run of the expression.
+
+<br>
+
+Track sources _passively_ with the second argument passed to the expression function. If a _passively tracked_ source emits,
+the expression won't be re-computed, but its emitted value will be used for the next run of the expression:
+
+```ts
+import { pipe, event, expr, observe, tap, map } from 'streamlets'
+
+const $a = document.querySelector('#a')
+const $b = document.querySelector('#b')
+const $div = document.querySelector('div')
+
+const a = map(event($a, 'input'), () => parseInt($a.value))
+const b = map(event($b, 'input'), () => parseInt($b.value))
+
+pipe(
+  // now changing value of the second input won't
+  // trigger an update in the displayed result.
+  //
+  expr(($, _) => $(a) + _(b)),
+  tap((x) => ($div.textContent = x)),
+  observe
+)
+```
+
+<div align="right">
+
+[![Try in Sandbox](https://raw.githubusercontent.com/loreanvictor/streamlet/main/misc/wiki-playground-btn.svg)](https://codesandbox.io/s/streamlets-expr-conditional-gq3jp?file=/script.js)
+
+</div>
+
+> 💡 If no sources are actively tracked (considering conditionals), then the expression will end.
+
+> ⚠️ **WARNING** ⚠️
+>
+> Don't create new sources inside the expression itself, as this would make it impossible for `expr()` to
+> track values of each! Instead, create your sources outside of `expr()` and just combined them inside:
+> ```ts
+> // ❌❌ THIS IS WRONG!! ❌❌
+> expr($ => $(interval(1000)) + $(event(btn, 'click')).clientX))
+> ```
+> ```
+> // ✅✅ This is CORRECT! ✅✅
+> const timer = interval(1000)
+> const click = event(btn, 'click')
+> expr($ => $(timer) + $(click).clientX)
+> ```
+
+<br><br>
+
+<div align="center">
+
+---
+
+[📖 READ NEXT: Sources](./sources)
+
+---
+
+</div>
+
+<br><br>
