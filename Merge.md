@@ -56,7 +56,8 @@ pipe(
 
 </div>
 
-> 💡 If one of the sources ends due to an error, the whole stream will be closed.
+> 💡 If one of the sources ends due to an error, the whole stream will be closed. If a source ends without an error,
+> the merged stream will continue until all sources end their corresponding substreams.
 
 <br><br>
 
