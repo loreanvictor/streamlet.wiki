@@ -9,8 +9,7 @@ concat(a, b):  ---1--2--3-----x--y--z--|
 
 <br>
 
-Concatenates streams, observing and emitting from the second source after the first source ends. In this example, after the countdown
-finishes, input from given `<input/>` will be displayed on the `<div/>`:
+Concatenates streams, observing and emitting from the second source after the first source ends (and so on). For example, in the code below, input from given `<input/>` will be displayed on the `<div/>` after the countdown finishes:
 
 <details><summary>HTML Code</summary>
 
