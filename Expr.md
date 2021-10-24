@@ -128,7 +128,7 @@ pipe(
 > // ❌❌ THIS IS WRONG!! ❌❌
 > expr($ => $(interval(1000)) + $(event(btn, 'click')).clientX))
 > ```
-> ```
+> ```ts
 > // ✅✅ This is CORRECT! ✅✅
 > const timer = interval(1000)
 > const click = event(btn, 'click')
