@@ -14,13 +14,7 @@
 - [Async/Await Interop](./async---await-interop)
 - [Handling Backpressure](./handling-backpressure)
 - [Custom Sources & Sinks](./custom-sources-&-sinks)
-
-- <details><summary><a href="./custom-transforms">Custom Transforms</a></summary>
-
-  - [Example: collect](./example-collect)
-  - [Example: sample](./example-sample)
-
-  </details>
+- [Custom Transforms](./custom-transforms)
 
 ### API
 
