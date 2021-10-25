@@ -37,7 +37,7 @@ const combined = combine(src, sampler)
 <br>
 
 Unfortunately, `combined` will emit every time that `src` emits too. We can fix this by only allowing
-values with a distinct emission from `sampler`, using [`distinct()`](./distinct) transform:
+values with a distinct emission from `sampler`, using the [`distinct()`](./distinct) transform:
 
 ```ts
 const combined = combine(src, sampler)
