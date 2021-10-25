@@ -34,6 +34,8 @@ can use [`combine()`](./combine) to first combine the two:
 const combined = combine(src, sampler)
 ```
 
+<br>
+
 Unfortunately, `combined` will emit every time that `src` emits too. We can fix this by only allowing
 values with a distinct emission from `sampler`, using [`distinct()`](./distinct) transform:
 
