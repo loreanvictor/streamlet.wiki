@@ -229,6 +229,14 @@ pipe(
 
 </div>
 
+<br>
+
+`streamlets` package only includes the building blocks and commonly used utilities and transforms, to keep
+the library small and laser-focused. For more specialized use-cases, you are encouraged to build custom transforms
+of your own (or use third-party libraries that do so). Here are some more examples of such custom transforms:
+
+- [`sample()`](./custom-transform-example:-sample)
+
 <br><br>
 
 <div align="center">
