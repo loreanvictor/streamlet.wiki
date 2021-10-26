@@ -174,3 +174,17 @@ pipe(
 [![Try in Sandbox](https://raw.githubusercontent.com/loreanvictor/streamlet/main/misc/wiki-playground-btn.svg)](https://codesandbox.io/s/streamlets-collect-4irxi?file=/src/collect-time.js)
 
 </div>
+
+<br><br>
+
+<div align="center">
+
+---
+
+[📖 READ NEXT: Custom Transforms](./custom-transforms)
+
+---
+
+</div>
+
+<br><br>
