@@ -9,7 +9,7 @@ sample(src, sampler):  --------2-3-------4----------|
 
 <br>
 
-As a first step, this is what our transform body looks like:
+As a first step, we can write down the rough template for our transform:
 
 ```ts
 import { transform } from 'streamlets'
