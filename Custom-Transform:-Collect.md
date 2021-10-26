@@ -12,36 +12,108 @@ collect(a, 3): -----------------[1,--------------[4,------------|
 
 <br>
 
+To get started, we can outline the template for our transform:
+
 ```ts
-// collect.js
+import { transform } from 'streamlets'
+
+export const collect = transform((src, n) => {
+  // TODO
+})
+```
+
+<br>
+
+A typical technique for custom transforms is to sit between the source and the sink, by providing
+a custom source to the original sink and a connecting custom sink to the original source:
+
+```ts
+import { transform, source, sink } from 'streamlets'
+
+export const collect = transform((src, n) => {
+  // the intermediate source
+  return source(snk => {
+
+    // the intermediate sink
+    src.connect(sink({
+      // TODO
+    }, snk)
+  })
+})
+```
+
+<br>
+
+> ☝️ Notice the second argument passed to [`sink()`](./sink):
+> ```ts
+> sink({ ... }, snk)
+> ```
+> This means that our custom sink should _extend_ the behavior of `snk`, and fallback onto it whenever a different behavior is not specified.
+
+<br>
+
+Now lets add a _collection_ per sink to collect the data, and collect every emission we receive from `src`:
+
+```ts
+const collection = []
+
+src.connect(sink({
+  receive: t => {
+    collection.push(t)
+
+    // TODO 
+  }
+}, snk)
+```
+
+<br>
+
+> 💡 Note that we maintain a separate collection per sink, because our source perhaps is not shared
+> and might emit different values for each sink.
+
+<br>
+
+Now we can emit the collection whenever its length surpasses given parameter, flushing it as well:
+
+```ts
+const collection = []
+
+src.connect(sink({
+  receive: t => {
+    collection.push(t)
+
+    if (collection.length >= n) {
+      const copy = collection.slice(0)
+      collection.length = 0
+      snk.receive(copy)
+    }
+  }
+}, snk)
+```
+
+<br>
+
+> 💡 It is important to empty `collection` before emitting the collected values: the sink might request further data immediately
+> after receiving the emission, which, if `collection` is not emptied first, will result in mixture of values of the previous
+> collection and values that belong to the next.
+>
+> To avoid such a mistake, we simply copy the collection first, clean it up, and then emit the copy.
+
+<br>
+
+Now to bring it all together:
+
+```ts
 import { transform, source, sink } from 'streamlets'
 
 export const collect = transform((src, n) => {
   return source(snk => {
-
-    // the source might or might not be shared
-    // between different sinks. to be safe, we should
-    // create a separate collection per sink.
     const collection = []
 
     src.connect(sink({
       receive: t => {
-        
-        // push values into the collection
         collection.push(t)
-
-        // if the collection is filled up, then
-        // emit it and clean it up.
         if (collection.length >= n) {
-
-          // emitting the collection might result in data
-          // being pulled from the stream synchronously,
-          // which will result in more values being added
-          // to the collection right before its cleaned up.
-          //
-          // to avoid data loss in these situations, we must
-          // copy the collection first, clean it up, and emit the
-          // copy, which won't be affected by synchronous pulls.
           const copy = collection.slice(0)
           collection.length = 0
           snk.receive(copy)
@@ -78,9 +150,9 @@ pipe(
 
 </div>
 
-> 💡 The notation `sink({ ... }, snk)` used in previous two examples means the created sink will simply extend the behavior of `snk`.
-
 <br>
+
+## Time-based Collection
 
 We can similarly create a collect transform that will collect values until certain time is elapsed:
 
