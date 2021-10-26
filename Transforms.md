@@ -38,6 +38,17 @@ take(src, 3):  ---1-2---3|
 ```
 <br>
 
+### [`until()`](./until)
+Keeps the stream open until given source ends.
+```ts
+pipe(src, until(gate))
+```
+```
+             src:  ---1-----2-3---4-5-6-----7-8---|
+            gate:  --x--y----z----w-----|
+until(src, gate):  ---1-----2-3---4-5-6-|
+```
+
 ### [`append()`](./append)
 Appends given source to the original source, emitting its values after the original source is done.
 ```ts
