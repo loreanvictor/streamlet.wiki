@@ -100,22 +100,10 @@ import { transform, distinct, until, combine, map, scan, pipe } from 'streamlets
 
 
 export const sample = transform((src, sampler) => {
-  // first lets index emissions of the sampler so we can uniquely identify them:
-  //
   const index = scan(sampler, c => c + 1, 0)
-
-  // now lets combine the source and the sampler index.
-  // note that we want emissions from sampler index until source is alive,
-  // not after that.
-  //
   const combined = combine(src, until(index, src))
-
-  // now lets filter out emissions without a unique sampler index
-  //
   const sampled = distinct(combined, (a, b) => a[1] === b[1])
 
-  // and map everything back to values from the original source
-  //
   return map(sampled, ([x]) => x)
 }, 2)
 ```
