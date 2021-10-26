@@ -50,6 +50,7 @@
   - [map](./map)
   - [filter](./filter)
   - [take](./take)
+  - [until(./until)
   - [append](./append)
   - [prepend](./prepend)
   - [distinct](./distinct)
