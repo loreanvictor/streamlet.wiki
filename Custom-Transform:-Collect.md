@@ -113,6 +113,7 @@ export const collect = transform((src, n) => {
     src.connect(sink({
       receive: t => {
         collection.push(t)
+
         if (collection.length >= n) {
           const copy = collection.slice(0)
           collection.length = 0
