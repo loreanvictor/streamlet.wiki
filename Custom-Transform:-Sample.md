@@ -108,6 +108,49 @@ export const sample = transform((src, sampler) => {
 }, 2)
 ```
 
+<details><summary>Usage Code</summary>
+
+```html
+<button>Sample</button>
+<div>
+  <span id="timer"></span>
+  :::
+  <span id="sample"></span>
+</div>
+```
+```ts
+import { pipe, interval, event, observe,
+  tap, map, take, finalize } from 'streamlets'
+
+import { sample } from './sample'
+
+const $btn = document.querySelector('button')
+const $timer = document.querySelector('#timer')
+const $sample = document.querySelector('#sample')
+
+const timer = take(
+  map(interval(100), x => (x / 10).toFixed(2)),
+  100
+)
+const click = event($btn, 'click')
+
+pipe(
+  timer,
+  tap(x => $timer.textContent = x),
+  observe
+)
+
+pipe(
+  timer,
+  sample(click),
+  tap(x => $sample.textContent = x),
+  finalize(() => $timer.textContent = 'DONE'),
+  observe
+)
+```
+
+</details>
+
 <div align="right">
 
 [![Try in Sandbox](https://raw.githubusercontent.com/loreanvictor/streamlet/main/misc/wiki-playground-btn.svg)](https://codesandbox.io/s/streamlets-sample-prfee?file=/sample.js)
