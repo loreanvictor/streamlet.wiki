@@ -21,7 +21,11 @@ export const sample = transform((src, sampler) => {
 
 <br>
 
-> ☝️ Note the `2` passed as the second argument to [`transform()`](./transform). [`transform()`](./transform) basically auto-curries
+> ☝️ Note the second argument passed to [`transform()`](./transform):
+> ```ts
+> transform((src, sampler) => { ... }, 2)
+> ```
+> [`transform()`](./transform) basically auto-curries
 > our function so that it becomes usable with [`pipe()`](./pipe), and the `2` indicates that it requires a minimum
 > of 2 arguments, so it should curry the function when only 1 is supplied.
 
