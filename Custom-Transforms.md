@@ -235,7 +235,7 @@ pipe(
 the library small and laser-focused. For more specialized use-cases, you are encouraged to build custom transforms
 of your own (or use third-party libraries that do so). Here are some more examples of such custom transforms:
 
-- [`sample()`](./custom-transform-example:-sample)
+- [`sample()`](./custom-transform:-sample)
 
 <br><br>
 
