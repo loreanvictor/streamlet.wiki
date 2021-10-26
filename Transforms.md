@@ -49,6 +49,8 @@ pipe(src, until(gate))
 until(src, gate):  ---1-----2-3---4-5-6-|
 ```
 
+<br>
+
 ### [`append()`](./append)
 Appends given source to the original source, emitting its values after the original source is done.
 ```ts
