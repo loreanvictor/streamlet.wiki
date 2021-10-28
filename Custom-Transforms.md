@@ -67,6 +67,7 @@ of your own (or use third-party libraries that do so). Here are some more exampl
 
 - [`sample()`](./custom-transform:-sample)
 - [`collect()`](./custom-transform:-collect)
+- [`mergeAll()`](./custom-transform:-merge-all)
 
 <br><br>
 
