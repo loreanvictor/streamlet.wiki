@@ -67,3 +67,72 @@ pipe(
 <br>
 
 ## Observation
+
+An `Observation` is effectively a sink that also allows direct control over the stream (by exposing
+controls of its received talkback):
+
+```ts
+class Observation<T> implements Sink<T>, Talkback {
+
+  // these methods allow an observation to act as a sink
+  greet(talkback)
+  receive(data)
+  end(reason)
+
+  // these methods expose control over received talkback
+  start()
+  request()
+  stop(reason)
+}
+```
+
+<br>
+
+You can pause / resume the stream by calling `.start()` and `.stop()` methods:
+
+```ts
+const observation = pipe(
+  src,
+  tap(...),
+  observe
+)
+
+observation.stop() // --> pauses the stream
+observation.start() // --> resumes the stream
+```
+
+<br>
+
+As noted above, an `Observation` DOES NOT pull values on its own. You can however use its `.request()` method
+to manually pull values:
+
+```ts
+import { iterable, tap, observe, pipe } from 'streamlets'
+
+
+const observation = pipe(
+  iterable([1, 2, 3, 4]),
+  tap(console.log),
+  observe
+)
+
+observation.request()
+// > 1
+
+observation.request()
+// > 2
+```
+
+<br><br>
+
+<div align="center">
+
+---
+
+[📖 READ NEXT: Sinks](./sinks)
+
+---
+
+</div>
+
+<br><br>
