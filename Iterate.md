@@ -25,3 +25,62 @@ iterate(
 // > 3
 // > 4
 ```
+```ts
+import { pipe, fetch, pullrate, tap, finalize, iterate } from 'streamlets'
+
+
+// checks every 5 seconds to see if xkcd.com is alive
+
+pipe(
+  fetch('http://xkcd.com/info.0.json'),
+  pullrate(5000),
+  tap(() => console.log('XKCD is online!')),
+  finalize(() => console.log('XKCD is offline!')),
+  iterate
+)
+```
+
+<br>
+
+> 💡 `iterateLater()` will NOT start the stream immediately after being greeted. Instead, you can invoke its .start() method 
+> at your own pace.
+
+<br>
+
+## Iteration
+
+An `Iteration` is a sink that also allows direct control over the stream (by exposing
+controls of its received talkback):
+
+```ts
+class Iteration<T> implements Sink<T>, Talkback {
+
+  // these methods allow an observation to act as a sink
+  greet(talkback)
+  receive(data)
+  end(reason)
+
+  // these methods expose control over received talkback
+  start()
+  request()
+  stop(reason)
+}
+```
+
+<br>
+
+You can pause / resume the stream by calling `.start()` and `.stop()` methods:
+
+```ts
+const iteration = pipe(
+  iterable([1, 2, 3, 4]),
+  pullrate(1000),
+  tap(console.log),
+  iterate
+)
+
+setTimeout(() => iteration.stop(), 2000)
+setTimeout(() => iteration.start(), 5000)
+
+```
+
