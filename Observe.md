@@ -7,7 +7,7 @@ function observeLater<T>(src: Source<T>): Observation<T>
 
 <br>
 
-Creates an [`Observation`](#observation) sink and connects it to given source by default, returning
+Creates an [`Observation`](#observation) and connects it to given source, returning
 the created [`Observation`](#observation). `observe()` will start the stream when greeted, and wait for
 the source to push values:
 
