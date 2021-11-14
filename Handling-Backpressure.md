@@ -148,7 +148,7 @@ pipe(
 
 </div>
 
-## Lossless backpressure
+## Lossless Backpressure
 
 As mentioned above, for non-shared sources you can apply lossless backpressure using [`backpress()`](./backpress) transform.
 For shared sources, the only lossless solution is to [`buffer()`](./buffer) the excess data so that the sink can consume them
