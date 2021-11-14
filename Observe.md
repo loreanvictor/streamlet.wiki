@@ -62,13 +62,13 @@ pipe(
 <br>
 
 > 💡 `observeLater()` will NOT start the stream immediately after being greeted. Instead, you can invoke its `.start()` method at your
-> own pace
+> own pace.
 
 <br>
 
 ## Observation
 
-An `Observation` is effectively a sink that also allows direct control over the stream (by exposing
+An `Observation` is a sink that also allows direct control over the stream (by exposing
 controls of its received talkback):
 
 ```ts
