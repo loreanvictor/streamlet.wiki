@@ -90,6 +90,12 @@ setTimeout(() => iteration.start(), 5000)
 // > 4
 ```
 
+<div align="right">
+
+[![Try in Sandbox](https://raw.githubusercontent.com/loreanvictor/streamlet/main/misc/wiki-playground-btn.svg)](https://codesandbox.io/s/streamlets-pausing-iteration-nhdbt)
+
+</div>
+
 <br><br>
 
 <div align="center">
