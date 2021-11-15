@@ -79,8 +79,14 @@ const iteration = pipe(
   iterate
 )
 
-setTimeout(() => iteration.stop(), 2000)
+setTimeout(() => iteration.stop(), 3000)
 setTimeout(() => iteration.start(), 5000)
 
+
+// > 1
+// > 2
+// -----> pause for 3 seconds
+// > 3
+// > 4
 ```
 
