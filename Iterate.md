@@ -90,3 +90,16 @@ setTimeout(() => iteration.start(), 5000)
 // > 4
 ```
 
+<br><br>
+
+<div align="center">
+
+---
+
+[📖 READ NEXT: Sinks](./sinks)
+
+---
+
+</div>
+
+<br><br>
