@@ -3,7 +3,7 @@ Transforms create new sources from older ones, adding / altering some behavior. 
 <br>
 
 ### [`map()`](./map)
-Mapps every incoming value according to given mapping.
+Maps every incoming value according to given mapping.
 ```ts
 map(interval(1000), x => x * 2)
 ```
