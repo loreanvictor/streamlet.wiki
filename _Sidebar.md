@@ -67,6 +67,7 @@
   - [buffer](./pull-buffer)
   - [backpress](./backpress)
   - [pullAfter](./pull-after)
+  - [batch](./batch)
 
   </details>
 
