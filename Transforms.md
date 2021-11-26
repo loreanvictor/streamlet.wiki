@@ -291,6 +291,24 @@ pipe(
 )
 ```
 
+<br>
+
+### [`batch()`](./batch)
+Batches emissions of given source to emit maximum once per event loop pass.
+```ts
+const src = new Subject()
+
+pipe(
+  batch(src),
+  tap(console.log),
+  observe
+)
+
+src.receive(40)
+src.receive(41)
+src.receive(42) // only 42 will be logged
+```
+
 <br><br>
 
 <div align="center">
