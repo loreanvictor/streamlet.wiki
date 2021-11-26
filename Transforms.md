@@ -308,6 +308,7 @@ src.receive(40)
 src.receive(41)
 src.receive(42) // only 42 will be logged
 ```
+> 💡Useful for handling expensive side effects or combined sources of synchronously dependent streams.
 
 <br><br>
 
