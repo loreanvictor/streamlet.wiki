@@ -136,6 +136,18 @@ expr($ => $(a) + $(b))
 expr($ => $(a) + $(b)):  -----3---1--2--5--6---9--|
 ```
 
+<br>
+
+### [`memo()`](./memo)
+Like [`expr()`](./expr), but only re-calculates when sources emit different values from last run, and only
+emits when the result of the calculation is different from last run.
+
+```
+                     a:  -----4------6-----3-|
+                     b:  -2-------2-----4------6--|
+memo($ => $(a) % $(b)):  -----0---------2--3------|
+```
+
 <br><br>
 
 <div align="center">
