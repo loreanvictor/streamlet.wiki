@@ -148,6 +148,8 @@ emits when the result of the calculation is different from last run.
 memo($ => $(a) % $(b)):  -----0---------2--3------|
 ```
 
+> 💡 Use [`memo()`](./memo) instead of [`expr()`](./expr) when performing expensive calculations.
+
 <br><br>
 
 <div align="center">
