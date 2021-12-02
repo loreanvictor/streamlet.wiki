@@ -31,6 +31,7 @@
   - [merge](./merge)
   - [combine](./combine)
   - [expr](./expr)
+  - [memo](./memo)
 
   </details>
 
