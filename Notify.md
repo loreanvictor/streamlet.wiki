@@ -51,10 +51,6 @@ class Notification<T> implements Sink<T>, Talkback {
 }
 ```
 
-<br>
-
-> ⚠️ Warning: Currently if you `stop()` a `Notification`, you cannot resume it later. This behavior might change in future.
-
 <br><br>
 
 <div align="center">
