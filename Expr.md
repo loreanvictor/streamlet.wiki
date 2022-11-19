@@ -87,7 +87,25 @@ pipe(
 
 > 💡 A source will only be connected to when it is accessed in at least one run of the expression.
 
+
+> ⚠️ **WARNING** ⚠️
+>
+> Don't create new sources inside the expression itself, as this would make it impossible for `expr()` to
+> track values of each! Instead, create your sources outside of `expr()` and just combined them inside:
+> ```ts
+> // ❌❌ THIS IS WRONG!! ❌❌
+> expr($ => $(interval(1000)) + $(event(btn, 'click')).clientX))
+> ```
+> ```ts
+> // ✅✅ This is CORRECT! ✅✅
+> const timer = interval(1000)
+> const click = event(btn, 'click')
+> expr($ => $(timer) + $(click).clientX)
+> ```
+
 <br>
+
+## Passive Tracking
 
 Track sources _passively_ with the second argument passed to the expression function. If a _passively tracked_ source emits,
 the expression won't be re-computed, but its emitted value will be used for the next run of the expression:
@@ -120,20 +138,43 @@ pipe(
 
 > 💡 If no sources are actively tracked (considering conditionals), then the expression will end.
 
-> ⚠️ **WARNING** ⚠️
->
-> Don't create new sources inside the expression itself, as this would make it impossible for `expr()` to
-> track values of each! Instead, create your sources outside of `expr()` and just combined them inside:
-> ```ts
-> // ❌❌ THIS IS WRONG!! ❌❌
-> expr($ => $(interval(1000)) + $(event(btn, 'click')).clientX))
-> ```
-> ```ts
-> // ✅✅ This is CORRECT! ✅✅
-> const timer = interval(1000)
-> const click = event(btn, 'click')
-> expr($ => $(timer) + $(click).clientX)
-> ```
+<br>
+
+## Higher-Level Streams
+
+You can flatten higher-level streams with chain applying of the `$` function:
+
+<details><summary>HTML Code</summary>
+
+```html
+<button>(Re)Start Timer</button>
+<div></div>
+```
+
+</details>
+
+```ts
+import { pipe, interval, event, expr, observe, tap, map } from 'streamlets'
+
+const $btn = document.querySelector('button')
+const $div = document.querySelector('div')
+
+const click = event($btn, 'click')
+const timers = expr($ => ($(click), interval(100)))
+const timer = expr($ => $($(timers)) / 10)
+
+pipe(
+  timer,
+  tap(x => $div.textContent = x),
+  observe
+)
+```
+
+<div align="right">
+
+[![Try in Sandbox](https://raw.githubusercontent.com/loreanvictor/streamlet/main/misc/wiki-playground-btn.svg)](https://codesandbox.io/s/streamlets-expr-higher-level-stream-m8nl4e?file=/script.js)
+
+</div>
 
 <br><br>
 
