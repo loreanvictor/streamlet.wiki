@@ -1,7 +1,11 @@
 ```ts
 function expr<R>(fn: ($: TrackFunc, _: TrackFunc) => R): Source<R>
 
-type TrackFunc = <T>(source: Source<T>) => T
+type TrackFunc = {
+  <T>(source: Source<T>): T
+  n<T>(source: Source<T>): T | undefined
+  on(...sources: Source<unknown>[]): void
+}
 ```
 ```
                      a:  -----1------2-----3-|
@@ -125,7 +129,7 @@ pipe(
   // trigger an update in the displayed result.
   //
   expr(($, _) => $(a) + _(b)),
-  tap((x) => ($div.textContent = x)),
+  tap(x => $div.textContent = x),
   observe
 )
 ```
@@ -142,7 +146,7 @@ pipe(
 
 ## Higher-Level Streams
 
-You can flatten higher-level streams with chain applying of the `$` function:
+Flatten higher-level streams with chain applying of the `$` function:
 
 <details><summary>HTML Code</summary>
 
@@ -165,6 +169,76 @@ const timer = expr($ => $($(timers)) / 10)
 
 pipe(
   timer,
+  tap(x => $div.textContent = x),
+  observe
+)
+```
+
+<div align="right">
+
+[![Try in Sandbox](https://raw.githubusercontent.com/loreanvictor/streamlet/main/misc/wiki-playground-btn.svg)](https://codesandbox.io/s/streamlets-expr-higher-level-stream-m8nl4e?file=/script.js)
+
+</div>
+
+<br>
+
+## Explicit Dependencies
+
+Use `$.on()` to explicitly specify all sources the expression should be dependent on:
+
+```ts
+import { pipe, interval, event, expr, observe, tap, map } from 'streamlets'
+
+const $btn = document.querySelector('button')
+const $input = document.querySelector('input')
+const $div = document.querySelector('div')
+
+const click = event($btn, 'click')
+const rate = map(event($input, 'input'), () => parseInt($input.value))
+
+const timers = expr($ => {
+  $.on(click)
+  return interval($(rate) * 300)
+})
+
+pipe(
+  expr($ => $($(timers)) / 10),
+  tap(x => $div.textContent = x),
+  observe
+)
+```
+
+> 💡 After explicitly outlining dependencies, all other sources will be passively tracked.
+
+<div align="right">
+
+[![Try in Sandbox](https://raw.githubusercontent.com/loreanvictor/streamlet/main/misc/wiki-playground-btn.svg)](https://codesandbox.io/s/streamlets-expr-higher-level-stream-m8nl4e?file=/script.js)
+
+</div>
+
+<br>
+
+## Nullish Start
+
+Expressions don't emit until all of the sources they track (either actively or passively) emit at least once. In some cases, it is preferable to assume some _default value_ for a source before its first emission. Use `$.n()` and/or `_.n()` instead of the usual tracking functions `$()` and `_()` to get `undefined` as the value for sources who have not emitted yet:
+
+```ts
+import { pipe, event, expr, observe, tap, map } from 'streamlets'
+
+const $a = document.querySelector('#a')
+const $b = document.querySelector('#b')
+const $div = document.querySelector('div')
+
+const a = map(event($a, 'input'), () => parseInt($a.value))
+const b = map(event($b, 'input'), () => parseInt($b.value))
+
+pipe(
+  // now will start with an initial value of 0
+  // before any user input.
+  expr($ =>
+    ($.n(a) ?? 0)        // default value for a (0)
+    + ($.n(b) ?? 0)      // default value for b (also 0)
+  ),
   tap(x => $div.textContent = x),
   observe
 )
