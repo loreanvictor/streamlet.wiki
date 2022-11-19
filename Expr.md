@@ -208,13 +208,13 @@ pipe(
 )
 ```
 
-> 💡 After explicitly outlining dependencies, all other sources will be passively tracked.
-
 <div align="right">
 
 [![Try in Sandbox](https://raw.githubusercontent.com/loreanvictor/streamlet/main/misc/wiki-playground-btn.svg)](https://codesandbox.io/s/streamlets-expr-higher-level-stream-m8nl4e?file=/script.js)
 
 </div>
+
+> 💡 After explicitly outlining dependencies, all other sources will be passively tracked.
 
 <br>
 
