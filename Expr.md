@@ -144,11 +144,7 @@ const response = expr(async $ => {
 })
 ```
 
-> 💡 Asynchronous expressions (expressions in general) are cancelled mid-flight: if the expression function is re-executed (due to the sources emitting before previous execution was resolved) then the result of the previous execution is thrown away. Note that during cancelled executions the expression function is executed completely, only its result is ignored.
-
-> ⚠️ **WARNING** ⚠️
->
-> DO NOT run side effects inside the expression that are NOT dependent on the observed sources, as such effects will be executed upon creation of the expression (before any sources have emitted), and even during cancelled executions.
+> 💡 Async expressions are cancelled mid-flight: if a source emits before the previous execution is finished, the previous execution will be _cancelled_ (its result will be ignored).
 
 <br>
 
