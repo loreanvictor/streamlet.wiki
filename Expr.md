@@ -109,6 +109,30 @@ pipe(
 
 <br>
 
+## Async Expressions
+
+Expressions can be asynchronous functions:
+
+```ts
+const inp = event(input, 'input')
+
+const response = expr(async $ => {
+  const query = $(inp).value.toLowerCase()
+  const resp = await fetch('https://my.api/?q=' + query)
+  const json = await resp.json()
+
+  return json
+})
+```
+
+> 💡 Asynchronous expressions (expressions in general) are cancelled mid-flight: if the expression function is re-executed (due to the sources emitting before previous execution was resolved) then the result of the previous execution is thrown away. Note that during cancelled executions the expression function is executed completely, only its result is ignored.
+
+> ⚠️ **WARNING** ⚠️
+>
+> DO NOT run side effects inside the expression that are NOT dependent on the observed sources, as such effects will be executed upon creation of the expression (before any sources have emitted), and even during cancelled executions.
+
+<br>
+
 ## Passive Tracking
 
 Track sources _passively_ with the second argument passed to the expression function. If a _passively tracked_ source emits,
