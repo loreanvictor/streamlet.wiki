@@ -1,5 +1,5 @@
 ```ts
-function expr<R>(fn: ($: TrackFunc, _: TrackFunc) => R): Source<R>
+function expr<R>(fn: ($: TrackFunc, _: TrackFunc) => R | typeof SKIP): Source<R>
 
 type TrackFunc = {
   <T>(source: Source<T>): T
@@ -15,7 +15,7 @@ expr($ => $(a) + $(b)):  -----3---1--2--5--6---9--|
 
 <br>
 
-Creates an expression of other sources. The expression is first computed when all (actively tracked) sources have
+Creates an expression of other sources. The expression is first computed when all sources have
 emitted at least once, and then is re-calculated whenever any of them emits a new value. For example, in the following code,
 the div will display the sum of the values of the inputs, when both inputs have a value:
 
@@ -91,21 +91,40 @@ pipe(
 
 > 💡 A source will only be connected to when it is accessed in at least one run of the expression.
 
+<br>
 
-> ⚠️ **WARNING** ⚠️
->
-> Don't create new sources inside the expression itself, as this would make it impossible for `expr()` to
-> track values of each! Instead, create your sources outside of `expr()` and just combined them inside:
-> ```ts
-> // ❌❌ THIS IS WRONG!! ❌❌
-> expr($ => $(interval(1000)) + $(event(btn, 'click')).clientX))
-> ```
-> ```ts
-> // ✅✅ This is CORRECT! ✅✅
-> const timer = interval(1000)
-> const click = event(btn, 'click')
-> expr($ => $(timer) + $(click).clientX)
-> ```
+Return `SKIP` if you don't want to emit any values:
+
+```ts
+import { timer, pipe, expr, tap, observe, SKIP } from 'streamlets'
+
+const timer = interval(1000)
+pipe(
+  expr($ => $(timer) % 2 === 0 ? $(timer) : SKIP),
+  tap(console.log),
+  observe
+)
+
+// > 0
+// > 2
+// > 4
+// > ...
+```
+
+<br>
+
+⚠️ Don't create new sources inside the expression itself, as this would make it impossible for `expr()` to
+track values of each! Instead, create your sources outside of `expr()` and just combined them inside:
+```ts
+// ❌❌ THIS IS WRONG!! ❌❌
+expr($ => $(interval(1000)) + $(event(btn, 'click')).clientX))
+```
+```ts
+// ✅✅ This is CORRECT! ✅✅
+const timer = interval(1000)
+const click = event(btn, 'click')
+expr($ => $(timer) + $(click).clientX)
+```
 
 <br>
 
@@ -203,8 +222,6 @@ pipe(
 [![Try in Sandbox](https://raw.githubusercontent.com/loreanvictor/streamlet/main/misc/wiki-playground-btn.svg)](https://codesandbox.io/s/streamlets-expr-higher-level-stream-m8nl4e?file=/script.js)
 
 </div>
-
-<br>
 
 ## Explicit Dependencies
 
