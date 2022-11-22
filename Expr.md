@@ -96,7 +96,7 @@ pipe(
 Return `SKIP` if you don't want to emit any values:
 
 ```ts
-import { timer, pipe, expr, tap, observe, SKIP } from 'streamlets'
+import { interval, pipe, expr, tap, observe, SKIP } from 'streamlets'
 
 const timer = interval(1000)
 pipe(
@@ -111,7 +111,11 @@ pipe(
 // > ...
 ```
 
-<br>
+<div align="right">
+
+[![Try in Sandbox](https://raw.githubusercontent.com/loreanvictor/streamlet/main/misc/wiki-playground-btn.svg)](https://codesandbox.io/s/streamlets-expr-skip-2w1pin?file=/src/index.js)
+
+</div>
 
 ⚠️ Don't create new sources inside the expression itself, as this would make it impossible for `expr()` to
 track values of each! Instead, create your sources outside of `expr()` and just combined them inside:
