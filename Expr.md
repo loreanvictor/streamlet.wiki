@@ -148,7 +148,7 @@ const response = expr(async $ => {
 })
 ```
 
-> 💡 Async expressions are cancelled mid-flight: if a source emits before the previous execution is finished, the previous execution will be _cancelled_ (its result will be ignored).
+> 💡 Async expressions are cancelled mid-flight: if a source emits before the previous execution is finished, the previous execution will be _cancelled: its result being ignored_. Note that the execution itself is NOT stopped: i.e. if you make a request in your async expression, the request will definitely be sent even if the expression function is re-executed.
 
 <br>
 
@@ -227,23 +227,33 @@ pipe(
 
 Use `$.on()` to explicitly specify all sources the expression should be dependent on:
 
+<details><summary>HTML Code</summary>
+
+```html
+<input type="number" />
+<button>(Re)Start Timer</button>
+<div></div>
+```
+
+</details>
+
 ```ts
-import { pipe, interval, event, expr, observe, tap, map } from 'streamlets'
+import { pipe, interval, event, expr, observe, tap, map, prepend, of } from 'streamlets'
 
 const $btn = document.querySelector('button')
 const $input = document.querySelector('input')
 const $div = document.querySelector('div')
 
-const click = event($btn, 'click')
+const click = prepend(event($btn, 'click'), of({}))
 const rate = map(event($input, 'input'), () => parseInt($input.value))
 
 const timers = expr($ => {
   $.on(click)
-  return interval($(rate) * 300)
+  return interval($(rate) * 200)
 })
 
 pipe(
-  expr($ => $($(timers)) / 10),
+  expr($ => $($(timers)) / 5),
   tap(x => $div.textContent = x),
   observe
 )
@@ -251,7 +261,7 @@ pipe(
 
 <div align="right">
 
-[![Try in Sandbox](https://raw.githubusercontent.com/loreanvictor/streamlet/main/misc/wiki-playground-btn.svg)](https://codesandbox.io/s/streamlets-expr-higher-level-stream-m8nl4e?file=/script.js)
+[![Try in Sandbox](https://raw.githubusercontent.com/loreanvictor/streamlet/main/misc/wiki-playground-btn.svg)](https://codesandbox.io/s/streamlets-expr-explicit-deps-3tch10?file=/script.js:245-541)
 
 </div>
 
